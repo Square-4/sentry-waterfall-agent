@@ -1,24 +1,74 @@
-# 60–90 Second Demo Video Script (`#sentrychallenge`)
+# Demo video: about 90 seconds
 
-Record your screen at 1080p (no webcam needed; clear voiceover or captions work great).
+No webcam or editing needed: one screen recording with your voice. If you'd rather not talk, record without sound and put the lines below on screen as captions in the YouTube editor.
 
-1. **0:00–0:12 — The Hook (Terminal / Diagram)**
-   - Show the 4-slot waterfall ladder in `README.md`.
-   - Say: *"When you put an AI agent behind a waterfall LLM router, uptime stays green even when things silently break — as long as fallback slot 4 returns HTTP 200. I instrumented a 4-turn incident triage agent with native Sentry SDK 3.1.0 Agent Tracing to catch what hides underneath."*
+## Before you hit record (5 min)
 
-2. **0:12–0:32 — Run the Demo (`Buggy` vs `Fixed`)**
-   - Run `.\.venv\Scripts\python.exe run_demo.py --mode both --run-tag demo` in PowerShell.
-   - Highlight the printed table: latency drops `6.96s -> 2.11s` (`-69.7%`), failed tool calls `3 -> 1`, peak prompt `9,215 -> 1,652` tokens (`-82.1%`), and cost `$0.070 -> $0.0008` (`-98.9%`).
+1. **Make fresh runs so they're easy to find in Sentry.** In PowerShell, in the project folder:
+   ```powershell
+   .\.venv\Scripts\python.exe run_demo.py --mode both --run-tag video
+   ```
+   Wait one minute, then check Sentry: **Explore → Agents → Conversations** should list `conv_waterfall_buggy_video` and `conv_waterfall_fixed_video`.
+2. **Open these tabs in your browser, in this order:**
+   - Tab 1: the GitHub repo, https://github.com/Square-4/sentry-waterfall-agent
+   - Tab 2: Sentry **Explore → Agents**, time range **1H**
+3. **Have PowerShell open in the project folder,** the window big and the font zoomed in (Ctrl + mouse wheel).
+4. **Close everything private:** email, chats, other tabs. Turn off notifications (Windows: Focus / Do not disturb).
+5. **Do a practice read of the script once.** It's fine to sound normal; don't try to sound like an ad.
 
-3. **0:32–0:58 — Inside Sentry (`Buggy` Trace)**
-   - Open **AI Agents -> Conversations -> `conv_waterfall_buggy_...`**.
-   - Click Turn 1: point at the red `chat primary-pro-sim` (`429`), the red `chat secondary-stream-sim` (**HTTP 200** yet `EmptyStreamError`!), and the **3 consecutive red `execute_tool search_docs`** spans (`ValidationError`).
-   - Click Turn 3: point at `waterfall.skipped_context_slots = ["slot-1-primary-pro", "slot-2-secondary-stream", "slot-3-tertiary-cheap"]` and `chat fallback-heavy-128k-sim` (`9,215` prompt tokens, 20x cost).
+**To record:** Windows 11 Snipping Tool (**Win + Shift + R**, drag over the whole screen, press Start). To stop, use the stop button at the top. The video is saved to `Videos\Screen Recordings`.
 
-4. **0:58–1:18 — Inside Sentry (`Fixed` Trace)**
-   - Open **AI Agents -> Conversations -> `conv_waterfall_fixed_...`**.
-   - Show Turn 1 tripping cooldown once + `search_docs` recovering on attempt 2 via Pydantic schema hints.
-   - Show Turn 3 skipping slots 1 & 2 in `0ms` and winning cleanly on `tertiary-flash-sim` (`1,652` tokens max, `0` spillovers).
+---
 
-5. **1:18–1:25 — Wrap**
-   - Flash the GitHub repo URL + `pytest -v` (`2 passed`).
+## The script
+
+### 1. The problem (0:00–0:15) | show: GitHub repo page
+
+> "I run a waterfall LLM router: if one model fails, it falls to the next. The problem is it always *looks* healthy. If any model answers, you get 200 OK, even when things are breaking underneath and the bill is going up. So I traced an agent on top of it with Sentry Agent Tracing."
+
+### 2. Run it (0:15–0:30) | show: PowerShell
+
+Run `.\.venv\Scripts\python.exe run_demo.py --mode both --run-tag video` and let the table print.
+
+> "Same 4-turn conversation, twice: once with the bugs, once fixed. The fixed version is about 3 times faster, uses 80% fewer tokens, and is about 90 times cheaper. Let's see why in Sentry."
+
+### 3. The buggy run (0:30–1:00) | show: Sentry
+
+Go to **Explore → Agents → Conversations**, then click the **buggy** one.
+
+> "Here's the buggy conversation: 20 LLM calls, 13 errors, 7 cents."
+
+Click the first trace link (the turn with the most spans). Open the **Agent Activity** tab. Click the first red `primary-pro-sim` row.
+
+> "Turn one. The first model is rate-limited, a 429. The second one returns 200 but the stream is empty. Then the router does it *again*, and again. It never remembers a model is down."
+
+Point at the red `search_docs` rows.
+
+> "And here the agent calls a tool with bad arguments three times in a row, because the error message didn't say what was wrong."
+
+Scroll to the bottom and point at `fallback-heavy-128k-sim`.
+
+> "Worst one: the tools dumped full logs into the prompt, so it got too big for the cheap model, and everything spilled onto the model that's 20 times more expensive. No error at all. Just 200 OK."
+
+### 4. The fixed run (1:00–1:20) | show: Sentry
+
+Go back to **Conversations**, click the **fixed** one, open its first trace → **Agent Activity**.
+
+> "Fixed version. Each broken model fails once, then gets skipped. That's a circuit breaker. The tool error now says exactly which field is wrong, so the agent fixes it on the next try. And smaller tool outputs keep every call on the cheap model."
+
+### 5. Wrap (1:20–1:30) | show: Conversations list (buggy and fixed side by side)
+
+> "Seven cents down to under a tenth of a cent, and I'd never have seen it without tracing every attempt, not just the one that worked. The code's on GitHub, link in the post."
+
+Stop recording.
+
+---
+
+## After recording
+
+1. **Watch it once.** If you said something wrong, just record again; 90 seconds is quick.
+2. **Upload to YouTube as "Unlisted"** (anyone with the link can watch; it won't show in search). Title, for example: *Sentry Agent Tracing: waterfall LLM router demo*.
+3. **In the DEV post, replace the `[INSERT VIDEO LINK ...]` line with:**
+   ```
+   {% embed https://www.youtube.com/watch?v=YOUR_VIDEO_ID %}
+   ```
