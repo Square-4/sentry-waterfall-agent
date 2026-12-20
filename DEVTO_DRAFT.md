@@ -42,7 +42,7 @@ The failures and prices are simulated. **The traces are real**: every span below
 Run it yourself (no API keys needed; a free Sentry DSN is optional):
 
 ```bash
-git clone [REPO URL]
+git clone https://github.com/Square-4/sentry-waterfall-agent
 cd sentry-waterfall-agent
 python -m venv .venv && .venv/Scripts/activate   # or: source .venv/bin/activate
 pip install -r requirements.txt
@@ -52,7 +52,7 @@ python run_demo.py --mode both
 
 ## Code
 
-[REPO URL]
+https://github.com/Square-4/sentry-waterfall-agent
 
 ## How I Traced My Agent with Sentry
 
@@ -135,27 +135,27 @@ The fixed first turn: **1.30s, 13 spans, 3 errors** (the two one-time slot failu
 
 ## Traces and Screenshots
 
-<!-- Upload each image in the DEV editor and replace the path. Files are in docs/screenshots/. -->
+<!-- Images load straight from the GitHub repo; no upload needed. -->
 
 **Buggy turn: the retry storm.** The same three slots tried again and again, with the 429 shown on the selected span:
 
-![Buggy turn timeline in Sentry Agent Activity](docs/screenshots/03-buggy-turn1-top.png)
+![Buggy turn timeline in Sentry Agent Activity](https://raw.githubusercontent.com/Square-4/sentry-waterfall-agent/main/docs/screenshots/03-buggy-turn1-top.png)
 
 **Buggy turn, further down: the tool-call loop and the spillover** onto the expensive 128k model:
 
-![Buggy turn spilling onto fallback-heavy-128k-sim](docs/screenshots/04-buggy-turn1-spillover.png)
+![Buggy turn spilling onto fallback-heavy-128k-sim](https://raw.githubusercontent.com/Square-4/sentry-waterfall-agent/main/docs/screenshots/04-buggy-turn1-spillover.png)
 
 **Fixed turn: each broken slot fails once, then gets skipped:**
 
-![Fixed turn timeline in Sentry Agent Activity](docs/screenshots/05-fixed-turn1.png)
+![Fixed turn timeline in Sentry Agent Activity](https://raw.githubusercontent.com/Square-4/sentry-waterfall-agent/main/docs/screenshots/05-fixed-turn1.png)
 
 **All 8 turns side by side.** Buggy turns (bottom) cost $0.01–0.03 each and use up to 18K tokens. Fixed turns (top) stay under $0.01 and 1–3K tokens:
 
-![Traces table in Sentry](docs/screenshots/02-traces-table.png)
+![Traces table in Sentry](https://raw.githubusercontent.com/Square-4/sentry-waterfall-agent/main/docs/screenshots/02-traces-table.png)
 
 **AI Agents dashboard:** runs, cost, duration, LLM calls by model, tokens and tool calls:
 
-![AI Agents Overview dashboard](docs/screenshots/01-agents-dashboard.png)
+![AI Agents Overview dashboard](https://raw.githubusercontent.com/Square-4/sentry-waterfall-agent/main/docs/screenshots/01-agents-dashboard.png)
 
 [ADD: screenshot of Explore → Agents → Conversations showing the buggy and fixed conversations]
 
