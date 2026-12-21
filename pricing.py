@@ -77,7 +77,7 @@ def estimate_cost_usd(slot_id: str, input_tokens: int, output_tokens: int) -> fl
 
 
 def estimate_tokens(text: str) -> int:
-    """Fast deterministic approximation (~4 chars/token) matching router.py heuristic."""
+    """Rough token estimate (~4 chars/token) matching the router heuristic."""
     if not text:
         return 0
     return max(1, (len(text) + 3) // 4)

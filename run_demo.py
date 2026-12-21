@@ -118,7 +118,7 @@ def main() -> None:
     elif local_only_capture:
         print("[sentry] Local capture mode (no network sends; writing serialized Sentry 3.x spans locally).")
     else:
-        print("[sentry] No SENTRY_DSN set — running in simulation mode.")
+        print("[sentry] No SENTRY_DSN set, running in simulation mode.")
 
     async def _run() -> dict[str, RunMetrics]:
         results: dict[str, RunMetrics] = {}

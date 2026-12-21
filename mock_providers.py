@@ -1,4 +1,4 @@
-"""Deterministic local OpenAI-compatible mock upstream provider for zero-cost testing.
+"""Local OpenAI-compatible mock upstream provider for zero-cost testing.
 
 Simulates real waterfall failure modes:
 - slot-1-primary-pro: HTTP 429 RPM rate limit with Retry-After: 60
@@ -39,11 +39,11 @@ def _tool_messages_since_last_user(messages: list[dict[str, Any]]) -> list[dict[
 
 
 def _decide_assistant_response(messages: list[dict[str, Any]], *, fixed_hint_aware: bool) -> dict[str, Any]:
-    """Deterministic multi-turn planner that mimics real tool-call errors & recovery."""
+    """Fixed multi-turn planner that mimics real tool-call errors & recovery."""
     user_text = _latest_user_text(messages).lower()
     tool_msgs = _tool_messages_since_last_user(messages)
 
-    # Turn 1: Runbook search — intentionally starts with a bad tool argument ("top_k": "all").
+    # Turn 1: start with a bad tool argument ("top_k": "all") on purpose.
     if "runbook" in user_text or "search" in user_text:
         if not tool_msgs:
             return {
