@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from dataclasses import dataclass
 
 
@@ -88,7 +90,8 @@ LIVE_LADDER: tuple[SlotSpec, ...] = (
         slot_id="live-2-kimi-k31-pro-inferall",
         rank=12,
         provider_name="inferall",
-        model_id="rank12_inferall_kimi_k31_pro_k1",
+        # Each InferAll account allows 25 free calls a day; LIVE_INFERALL_SLOT picks which key.
+        model_id=os.getenv("LIVE_INFERALL_SLOT", "rank12_inferall_kimi_k31_pro_k1"),
         context_limit=1_048_576,
         input_usd_per_1m=0.0,
         output_usd_per_1m=0.0,

@@ -1,0 +1,1295 @@
+[
+  {
+    "slot_id": "rank8_google_hydrogen_p1",
+    "label": "Rank #8 - Google AI Studio P1 (gemini-4-hydrogen, xhigh)",
+    "provider": "google-ai-studio-p1",
+    "requested_model": "gemini-4-hydrogen",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.92,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank8_google_hydrogen_p1' failed: Error code: 503 | [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] | [{\n  \"error\": {\n    \"code\": 503,"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.02,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p1' is in cooldown (upstream_error) until 2026-12-22T15:03:38.731031+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p1' is in cooldown (upstream_error) until 2026-12-22T15:03:38.731031+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank8_google_hydrogen_p2",
+    "label": "Rank #8 - Google AI Studio P2 (gemini-4-hydrogen, xhigh)",
+    "provider": "google-ai-studio-p2",
+    "requested_model": "gemini-4-hydrogen",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.64,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank8_google_hydrogen_p2' failed: Error code: 503 | [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] | [{\n  \"error\": {\n    \"code\": 503,"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p2' is in cooldown (upstream_error) until 2026-12-22T15:03:38.463555+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p2' is in cooldown (upstream_error) until 2026-12-22T15:03:38.463555+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank8_google_hydrogen_p3",
+    "label": "Rank #8 - Google AI Studio P3 (gemini-4-hydrogen, xhigh)",
+    "provider": "google-ai-studio-p3",
+    "requested_model": "gemini-4-hydrogen",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 8.08,
+        "http_status": 200,
+        "answered": "gemini-4-hydrogen",
+        "said": "",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 5.59,
+        "http_status": 200,
+        "answered": "gemini-4-hydrogen",
+        "said": "",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 4.64,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank8_google_hydrogen_p3' failed: Error code: 503 | [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] | [{\n  \"error\": {\n    \"code\": 503,"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank8_google_hydrogen_p4",
+    "label": "Rank #8 - Google AI Studio P4 (gemini-4-hydrogen, xhigh)",
+    "provider": "google-ai-studio-p4",
+    "requested_model": "gemini-4-hydrogen",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 6.6,
+        "http_status": 200,
+        "answered": "gemini-4-hydrogen",
+        "said": "",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 8.86,
+        "http_status": 200,
+        "answered": "gemini-4-hydrogen",
+        "said": "",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 4.85,
+        "http_status": 200,
+        "answered": "gemini-4-hydrogen",
+        "said": "",
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "slot_id": "rank8_google_hydrogen_p5",
+    "label": "Rank #8 - Google AI Studio P5 (gemini-4-hydrogen, xhigh)",
+    "provider": "google-ai-studio-p5",
+    "requested_model": "gemini-4-hydrogen",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.9,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank8_google_hydrogen_p5' failed: Error code: 503 | [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] | [{\n  \"error\": {\n    \"code\": 503,"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.02,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p5' is in cooldown (upstream_error) until 2026-12-22T15:03:38.720723+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p5' is in cooldown (upstream_error) until 2026-12-22T15:03:38.720723+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank8_google_hydrogen_p6",
+    "label": "Rank #8 - Google AI Studio P6 (gemini-4-hydrogen, xhigh)",
+    "provider": "google-ai-studio-p6",
+    "requested_model": "gemini-4-hydrogen",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.07,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p6' is in cooldown (upstream_error) until 2026-12-22T15:03:22.779312+00:00."
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p6' is in cooldown (upstream_error) until 2026-12-22T15:03:22.779312+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank8_google_hydrogen_p6' is in cooldown (upstream_error) until 2026-12-22T15:03:22.779312+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank12_numes_kimi_k31_pro_k1",
+    "label": "Rank #12 - Numes (:free) (Kimi K3.1 Pro, max)",
+    "provider": "numes",
+    "requested_model": "moonshotai/kimi-k3.1-pro:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 1.57,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank12_numes_kimi_k31_pro_k1' failed: Error code: 503 - no provider is available | {'code': 503, 'message': 'no provider is available', 'metadata': {'error_type': 'provider_unavailable'}} | {\"error\":{\"code\":503,\"message\":\"no provider is available\",\"metadata\":{\"error"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank12_numes_kimi_k31_pro_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:37.497148+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank12_numes_kimi_k31_pro_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:37.497148+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank12_numes_kimi_k31_pro_k2",
+    "label": "Rank #12 - Numes (:free) #2 (Kimi K3.1 Pro, max)",
+    "provider": "numes-k2",
+    "requested_model": "moonshotai/kimi-k3.1-pro:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.7,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank12_numes_kimi_k31_pro_k2' failed: Error code: 503 - no provider is available | {'code': 503, 'message': 'no provider is available', 'metadata': {'error_type': 'provider_unavailable'}} | {\"error\":{\"code\":503,\"message\":\"no provider is available\",\"metadata\":{\"error"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank12_numes_kimi_k31_pro_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:38.214223+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank12_numes_kimi_k31_pro_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:38.214223+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank12_inferall_kimi_k31_pro_k1",
+    "label": "Rank #12 - InferAll (Kimi K3.1 Pro)",
+    "provider": "inferall",
+    "requested_model": "moonshotai/kimi-k3.1-pro",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 5.03,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 3.76,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 3.51,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "rank12_inferall_kimi_k31_pro_k2",
+    "label": "Rank #12 - InferAll #2 (Kimi K3.1 Pro)",
+    "provider": "inferall-k2",
+    "requested_model": "moonshotai/kimi-k3.1-pro",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 17.05,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 3.46,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 3.48,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "rank12_nim_kimi_k31_pro_k1",
+    "label": "Rank #12 - NVIDIA NIM (Kimi K3.1 Pro)",
+    "provider": "nvidia-nim",
+    "requested_model": "moonshotai/kimi-k3.1-pro",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 45.02,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 45.01,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 45.0,
+        "error": "ReadTimeout: "
+      }
+    ]
+  },
+  {
+    "slot_id": "rank18_orcarouter_hy4_k1",
+    "label": "Rank #18 - OrcaRouter (Tencent Hy4 Preview)",
+    "provider": "orcarouter",
+    "requested_model": "tencent/hy4-preview-free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.6,
+        "http_status": 404,
+        "error": "[pinned_slot_failed] Pinned slot 'rank18_orcarouter_hy4_k1' failed: Error code: 404 - No available capacity for model tencent/hy4-preview-free right now. Please try again later. Models you can call: https://www.orcarouter.ai/console/models?ref=err_model_unknown (request id: 2026122215032294713703682"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank18_orcarouter_hy4_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:39.368475+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank18_orcarouter_hy4_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:39.368475+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank18_orcarouter_hy4_k2",
+    "label": "Rank #18 - OrcaRouter #2 (Tencent Hy4 Preview)",
+    "provider": "orcarouter-k2",
+    "requested_model": "tencent/hy4-preview-free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.47,
+        "http_status": 429,
+        "error": "[pinned_slot_failed] Pinned slot 'rank18_orcarouter_hy4_k2' failed: Error code: 429 - Free models are not available to this account yet. They require the workspace owner to link a GitHub account that has been registered for some time — a newly created GitHub account does not qualify yet. Link an est"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank18_orcarouter_hy4_k2' is in cooldown (rate_limit_rpm) until 2026-12-22T15:04:24.854299+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank18_orcarouter_hy4_k2' is in cooldown (rate_limit_rpm) until 2026-12-22T15:04:24.854299+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_amd_deepseek_v41_flash_k1",
+    "label": "Rank #20 - AMD Token Factory (DeepSeek V4.1 Flash)",
+    "provider": "amd-token-factory",
+    "requested_model": "DeepSeek-V4.1-Flash",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 4.42,
+        "http_status": 200,
+        "answered": "self-dploy/DeepSeek-V4.1-Flash",
+        "said": "I'm DeepSeek, made by DeepSeek (深度求索).",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 5.29,
+        "http_status": 200,
+        "answered": "self-dploy/DeepSeek-V4.1-Flash",
+        "said": "I'm DeepSeek, made by DeepSeek (深度求索).",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 1.3,
+        "http_status": 200,
+        "answered": "self-dploy/DeepSeek-V4.1-Flash",
+        "said": "I'm DeepSeek, made by DeepSeek (深度求索).",
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_orcarouter_deepseek_v41_flash_k1",
+    "label": "Rank #20 - OrcaRouter (DeepSeek V4.1 Flash)",
+    "provider": "orcarouter",
+    "requested_model": "deepseek/deepseek-v4.1-flash-free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.43,
+        "http_status": 404,
+        "error": "[pinned_slot_failed] Pinned slot 'rank20_orcarouter_deepseek_v41_flash_k1' failed: Error code: 404 - No available capacity for model deepseek/deepseek-v4.1-flash-free right now. Please try again later. Did you mean deepseek/deepseek-v4.1-flash-1017? Models you can call: https://www.orcarouter.ai/con"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_orcarouter_deepseek_v41_flash_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:50.959400+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_orcarouter_deepseek_v41_flash_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:50.959400+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_orcarouter_deepseek_v41_flash_k2",
+    "label": "Rank #20 - OrcaRouter #2 (DeepSeek V4.1 Flash)",
+    "provider": "orcarouter-k2",
+    "requested_model": "deepseek/deepseek-v4.1-flash-free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.36,
+        "http_status": 404,
+        "error": "[pinned_slot_failed] Pinned slot 'rank20_orcarouter_deepseek_v41_flash_k2' failed: Error code: 404 - No available capacity for model deepseek/deepseek-v4.1-flash-free right now. Please try again later. Did you mean deepseek/deepseek-v4.1-flash-1017? Models you can call: https://www.orcarouter.ai/con"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_orcarouter_deepseek_v41_flash_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:51.249926+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_orcarouter_deepseek_v41_flash_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:51.249926+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_numes_deepseek_v41_flash_k1",
+    "label": "Rank #20 - Numes (:free) (DeepSeek V4.1 Flash, max)",
+    "provider": "numes",
+    "requested_model": "deepseek/deepseek-v4.1-flash:free",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 3.44,
+        "http_status": 200,
+        "answered": "deepseek/deepseek-v4.1-flash:free",
+        "said": "I’m ChatGPT, an AI assistant made by OpenAI.",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 0.43,
+        "http_status": 429,
+        "error": "[pinned_slot_failed] Pinned slot 'rank20_numes_deepseek_v41_flash_k1' failed: Error code: 429 - provider capacity is exhausted | {'code': 429, 'message': 'provider capacity is exhausted', 'metadata': {'error_type': 'provider_overloaded'}} | {\"error\":{\"code\":429,\"message\":\"provider capacity is exhaus"
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_numes_deepseek_v41_flash_k1' is in cooldown (rate_limit_rpm) until 2026-12-22T15:04:39.838091+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_numes_deepseek_v41_flash_k2",
+    "label": "Rank #20 - Numes (:free) #2 (DeepSeek V4.1 Flash, max)",
+    "provider": "numes-k2",
+    "requested_model": "deepseek/deepseek-v4.1-flash:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.38,
+        "http_status": 429,
+        "error": "[pinned_slot_failed] Pinned slot 'rank20_numes_deepseek_v41_flash_k2' failed: Error code: 429 - provider capacity is exhausted | {'code': 429, 'message': 'provider capacity is exhausted', 'metadata': {'error_type': 'provider_overloaded'}} | {\"error\":{\"code\":429,\"message\":\"provider capacity is exhaus"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_numes_deepseek_v41_flash_k2' is in cooldown (rate_limit_rpm) until 2026-12-22T15:04:36.646347+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_numes_deepseek_v41_flash_k2' is in cooldown (rate_limit_rpm) until 2026-12-22T15:04:36.646347+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_ovhcloud_deepseek_v41_flash_k1",
+    "label": "Rank #20 - OVHcloud (Keyless) (DeepSeek V4.1 Flash)",
+    "provider": "ovhcloud-anon",
+    "requested_model": "DeepSeek-V4.1-Flash-1017",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_ovhcloud_deepseek_v41_flash_k1' is in cooldown (rate_limit_rpm) until 2026-12-23T12:27:47.928586+00:00."
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_ovhcloud_deepseek_v41_flash_k1' is in cooldown (rate_limit_rpm) until 2026-12-23T12:27:47.928586+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank20_ovhcloud_deepseek_v41_flash_k1' is in cooldown (rate_limit_rpm) until 2026-12-23T12:27:47.928586+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank20_zro_deepseek_v41_flash_k1",
+    "label": "Rank #20 - Zro (MoonMath) (DeepSeek V4.1 Flash)",
+    "provider": "zro",
+    "requested_model": "deepseek-v4.1-flash",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.29,
+        "http_status": 200,
+        "answered": "deepseek-v4.1-flash",
+        "said": "",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 2.05,
+        "http_status": 200,
+        "answered": "deepseek-v4.1-flash",
+        "said": "",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 1.3,
+        "http_status": 200,
+        "answered": "deepseek-v4.1-flash",
+        "said": "I’m DeepSeek, an AI model made by DeepSeek.",
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "slot_id": "rank21_inferall_glm53_k1",
+    "label": "Rank #21 - InferAll (GLM-5.3)",
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 3.85,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 1.83,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 1.71,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "rank21_inferall_glm53_k2",
+    "label": "Rank #21 - InferAll #2 (GLM-5.3)",
+    "provider": "inferall-k2",
+    "requested_model": "z-ai/glm-5.3",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.24,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 1.6,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 1.47,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "rank21_numes_glm53_k1",
+    "label": "Rank #21 - Numes (:free) (GLM-5.3, max)",
+    "provider": "numes",
+    "requested_model": "z-ai/glm-5.3:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.71,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank21_numes_glm53_k1' failed: Error code: 503 - no provider is available | {'code': 503, 'message': 'no provider is available', 'metadata': {'error_type': 'provider_unavailable'}} | {\"error\":{\"code\":503,\"message\":\"no provider is available\",\"metadata\":{\"error_type\":"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank21_numes_glm53_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:56.843489+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank21_numes_glm53_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:56.843489+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank21_numes_glm53_k2",
+    "label": "Rank #21 - Numes (:free) #2 (GLM-5.3, max)",
+    "provider": "numes-k2",
+    "requested_model": "z-ai/glm-5.3:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.45,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank21_numes_glm53_k2' failed: Error code: 503 - no provider is available | {'code': 503, 'message': 'no provider is available', 'metadata': {'error_type': 'provider_unavailable'}} | {\"error\":{\"code\":503,\"message\":\"no provider is available\",\"metadata\":{\"error_type\":"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank21_numes_glm53_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:57.299139+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank21_numes_glm53_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:57.299139+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank22_openrouter_ernie55_k1",
+    "label": "Rank #22 - OpenRouter (:free) (ERNIE 5.5 Flash Preview, high)",
+    "provider": "openrouter",
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.61,
+        "http_status": 404,
+        "error": "[pinned_slot_failed] Pinned slot 'rank22_openrouter_ernie55_k1' failed: Error code: 404 - This model is unavailable for free. The paid version is available now - use this slug instead: baidu/ernie-5.5-flash-preview | {'message': 'This model is unavailable for free. The paid version is available now "
+      },
+      {
+        "call": 2,
+        "latency_s": 0.02,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank22_openrouter_ernie55_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:57.915698+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.02,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank22_openrouter_ernie55_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:57.915698+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank22_openrouter_ernie55_k2",
+    "label": "Rank #22 - OpenRouter (:free) #2 (ERNIE 5.5 Flash Preview, high)",
+    "provider": "openrouter-k2",
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.59,
+        "http_status": 404,
+        "error": "[pinned_slot_failed] Pinned slot 'rank22_openrouter_ernie55_k2' failed: Error code: 404 - This model is unavailable for free. The paid version is available now - use this slug instead: baidu/ernie-5.5-flash-preview | {'message': 'This model is unavailable for free. The paid version is available now "
+      },
+      {
+        "call": 2,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank22_openrouter_ernie55_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:57.906233+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank22_openrouter_ernie55_k2' is in cooldown (upstream_error) until 2026-12-22T15:03:57.906233+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank22_kilo_ernie55_k1",
+    "label": "Rank #22 - Kilo Gateway (ERNIE 5.5 Flash Preview, high)",
+    "provider": "kilo",
+    "requested_model": "baidu/ernie-5.5-flash-preview:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.74,
+        "http_status": 404,
+        "error": "[pinned_slot_failed] Pinned slot 'rank22_kilo_ernie55_k1' failed: Error code: 404 | The requested model 'baidu/ernie-5.5-flash-preview:free' does not exist. Please use an exact model id as listed on /api/gateway/models. If this is a newly released model, please try again in a few minutes. | {\"error\""
+      },
+      {
+        "call": 2,
+        "latency_s": 0.02,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank22_kilo_ernie55_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:58.681945+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.01,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank22_kilo_ernie55_k1' is in cooldown (upstream_error) until 2026-12-22T15:03:58.681945+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank28_nim_minimax_m31_flash_k1",
+    "label": "Rank #28 - NVIDIA NIM (MiniMax-M3.1-Flash)",
+    "provider": "nvidia-nim",
+    "requested_model": "minimaxai/minimax-m3.1-flash",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 45.02,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 45.01,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 45.02,
+        "error": "ReadTimeout: "
+      }
+    ]
+  },
+  {
+    "slot_id": "rank28_inferall_minimax_m31_flash_k1",
+    "label": "Rank #28 - InferAll (MiniMax-M3.1-Flash)",
+    "provider": "inferall",
+    "requested_model": "minimaxai/minimax-m3.1-flash",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 4.09,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 3.55,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "I am Nemotron 3 Ultra, a language model developed by NVIDIA.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 4.02,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "rank28_inferall_minimax_m31_flash_k2",
+    "label": "Rank #28 - InferAll #2 (MiniMax-M3.1-Flash)",
+    "provider": "inferall-k2",
+    "requested_model": "minimaxai/minimax-m3.1-flash",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 16.79,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 3.78,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 3.34,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "rank29_nim_step5_k1",
+    "label": "Rank #29 - NVIDIA NIM (Step 5 Preview)",
+    "provider": "nvidia-nim",
+    "requested_model": "stepfun-ai/step-5-preview",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 45.03,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 45.01,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 45.09,
+        "error": "ReadTimeout: "
+      }
+    ]
+  },
+  {
+    "slot_id": "rank29_inferall_step5_k1",
+    "label": "Rank #29 - InferAll (Step 5 Preview)",
+    "provider": "inferall",
+    "requested_model": "stepfun-ai/step-5-preview",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 1.12,
+        "http_status": 400,
+        "error": "[pinned_slot_failed] Pinned slot 'rank29_inferall_step5_k1' failed: Error code: 400 - InferAll deliberately does not serve \"stepfun-ai/step-5-preview\" on the chat endpoints. We removed it after it failed our own checks (no answer at NVIDIA since 2026-12-16 08:25Z (240 s timeouts), still listed upstr"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.54,
+        "http_status": 400,
+        "error": "[pinned_slot_failed] Pinned slot 'rank29_inferall_step5_k1' failed: Error code: 400 - InferAll deliberately does not serve \"stepfun-ai/step-5-preview\" on the chat endpoints. We removed it after it failed our own checks (no answer at NVIDIA since 2026-12-16 08:25Z (240 s timeouts), still listed upstr"
+      },
+      {
+        "call": 3,
+        "latency_s": 0.42,
+        "http_status": 400,
+        "error": "[pinned_slot_failed] Pinned slot 'rank29_inferall_step5_k1' failed: Error code: 400 - InferAll deliberately does not serve \"stepfun-ai/step-5-preview\" on the chat endpoints. We removed it after it failed our own checks (no answer at NVIDIA since 2026-12-16 08:25Z (240 s timeouts), still listed upstr"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank29_inferall_step5_k2",
+    "label": "Rank #29 - InferAll #2 (Step 5 Preview)",
+    "provider": "inferall-k2",
+    "requested_model": "stepfun-ai/step-5-preview",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.91,
+        "http_status": 400,
+        "error": "[pinned_slot_failed] Pinned slot 'rank29_inferall_step5_k2' failed: Error code: 400 - InferAll deliberately does not serve \"stepfun-ai/step-5-preview\" on the chat endpoints. We removed it after it failed our own checks (no answer at NVIDIA since 2026-12-16 08:25Z (240 s timeouts), still listed upstr"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.48,
+        "http_status": 400,
+        "error": "[pinned_slot_failed] Pinned slot 'rank29_inferall_step5_k2' failed: Error code: 400 - InferAll deliberately does not serve \"stepfun-ai/step-5-preview\" on the chat endpoints. We removed it after it failed our own checks (no answer at NVIDIA since 2026-12-16 08:25Z (240 s timeouts), still listed upstr"
+      },
+      {
+        "call": 3,
+        "latency_s": 0.42,
+        "http_status": 400,
+        "error": "[pinned_slot_failed] Pinned slot 'rank29_inferall_step5_k2' failed: Error code: 400 - InferAll deliberately does not serve \"stepfun-ai/step-5-preview\" on the chat endpoints. We removed it after it failed our own checks (no answer at NVIDIA since 2026-12-16 08:25Z (240 s timeouts), still listed upstr"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_amd_glm53_flash_k1",
+    "label": "Rank #33 - AMD Token Factory (GLM-5.3-Flash)",
+    "provider": "amd-token-factory",
+    "requested_model": "GLM-5.3-Flash",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 33.32,
+        "http_status": 200,
+        "answered": "self-dploy/GLM-5.3-Flash",
+        "said": "I am an AI assistant based on the GLM large language model, developed by Z.ai.",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 17.09,
+        "http_status": 200,
+        "answered": "self-dploy/GLM-5.3-Flash",
+        "said": "I",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 6.33,
+        "http_status": 429,
+        "error": "[pinned_slot_failed] Pinned slot 'rank33_amd_glm53_flash_k1' failed: Error code: 429 - Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 15 seconds. 请 15 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / W"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_orcarouter_glm53_flash_k1",
+    "label": "Rank #33 - OrcaRouter (GLM-5.3-Flash)",
+    "provider": "orcarouter",
+    "requested_model": "z-ai/glm-5.3-flash-free",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 3.78,
+        "http_status": 200,
+        "answered": "zai-org/glm-5.3-flash",
+        "said": "I'm GLM, a large language model developed by Z.ai.",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 3.56,
+        "http_status": 200,
+        "answered": "zai-org/glm-5.3-flash",
+        "said": "I'm GLM, a large language model developed by Z.ai.",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 7.01,
+        "http_status": 200,
+        "answered": "zai-org/glm-5.3-flash",
+        "said": "I am GLM, a large language model developed by Z.ai.",
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_orcarouter_glm53_flash_k2",
+    "label": "Rank #33 - OrcaRouter #2 (GLM-5.3-Flash)",
+    "provider": "orcarouter-k2",
+    "requested_model": "z-ai/glm-5.3-flash-free",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 3.16,
+        "http_status": 200,
+        "answered": "zai-org/glm-5.3-flash",
+        "said": "I am GLM, a large language model developed by Z.ai.",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 4.06,
+        "http_status": 200,
+        "answered": "zai-org/glm-5.3-flash",
+        "said": "I'm GLM, a large language model developed by Z.ai. \n\nIs there something specific you'd like to know about my capabilities or how I can assist you today?",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 3.67,
+        "http_status": 200,
+        "answered": "zai-org/glm-5.3-flash",
+        "said": "I am GLM, a large language model developed by Z.ai.",
+        "mismatch": false
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_numes_glm53_flash_k1",
+    "label": "Rank #33 - Numes (:free) (GLM-5.3-Flash, max)",
+    "provider": "numes",
+    "requested_model": "z-ai/glm-5.3-flash:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.57,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank33_numes_glm53_flash_k1' failed: Error code: 503 - no provider is available | {'code': 503, 'message': 'no provider is available', 'metadata': {'error_type': 'provider_unavailable'}} | {\"error\":{\"code\":503,\"message\":\"no provider is available\",\"metadata\":{\"error_"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank33_numes_glm53_flash_k1' is in cooldown (upstream_error) until 2026-12-22T15:04:25.295568+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank33_numes_glm53_flash_k1' is in cooldown (upstream_error) until 2026-12-22T15:04:25.295568+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_numes_glm53_flash_k2",
+    "label": "Rank #33 - Numes (:free) #2 (GLM-5.3-Flash, max)",
+    "provider": "numes-k2",
+    "requested_model": "z-ai/glm-5.3-flash:free",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.46,
+        "http_status": 503,
+        "error": "[pinned_slot_failed] Pinned slot 'rank33_numes_glm53_flash_k2' failed: Error code: 503 - no provider is available | {'code': 503, 'message': 'no provider is available', 'metadata': {'error_type': 'provider_unavailable'}} | {\"error\":{\"code\":503,\"message\":\"no provider is available\",\"metadata\":{\"error_"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank33_numes_glm53_flash_k2' is in cooldown (upstream_error) until 2026-12-22T15:04:25.762476+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank33_numes_glm53_flash_k2' is in cooldown (upstream_error) until 2026-12-22T15:04:25.762476+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_inferall_glm53_flash_k1",
+    "label": "Rank #33 - InferAll (GLM-5.3-Flash)",
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3-flash",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 1.03,
+        "http_status": 402,
+        "error": "[pinned_slot_failed] Pinned slot 'rank33_inferall_glm53_flash_k1' failed: Error code: 402 - https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"z-ai/glm-5.3-flash\"). 25 more at 00:00 UTC, or $5 raises it to 50/day. | {'message': 'https://i"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank33_inferall_glm53_flash_k1' is in cooldown (daily_limit) until 2026-12-22T16:04:06.794743+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank33_inferall_glm53_flash_k1' is in cooldown (daily_limit) until 2026-12-22T16:04:06.794743+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_inferall_glm53_flash_k2",
+    "label": "Rank #33 - InferAll #2 (GLM-5.3-Flash)",
+    "provider": "inferall-k2",
+    "requested_model": "z-ai/glm-5.3-flash",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 17.56,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 3.47,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 0.93,
+        "http_status": 429,
+        "error": "[pinned_slot_failed] Pinned slot 'rank33_inferall_glm53_flash_k2' failed: Error code: 429 - Free-trial keys are limited to 10 requests/minute (free-model capacity is shared). Retry in 8s, or finish your $5 starter pack at https://inferall.ai/billing for full-speed access. | {'message': 'Free-trial k"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank33_nim_glm53_flash_k1",
+    "label": "Rank #33 - NVIDIA NIM (GLM-5.3-Flash)",
+    "provider": "nvidia-nim",
+    "requested_model": "z-ai/glm-5.3-flash",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 45.01,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 45.01,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 45.02,
+        "error": "ReadTimeout: "
+      }
+    ]
+  },
+  {
+    "slot_id": "rank34_amd_mimo_flash_k1",
+    "label": "Rank #34 - AMD Token Factory (MiMo-V2.6-Flash)",
+    "provider": "amd-token-factory",
+    "requested_model": "MiMo-V2.6-Flash",
+    "verdict": "honest",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 4.63,
+        "http_status": 200,
+        "answered": "self-dploy/MiMo-V2.6-Flash",
+        "said": "I'm MiMo, a large language model developed by Xiaomi's LLM Core Team.",
+        "mismatch": false
+      },
+      {
+        "call": 2,
+        "latency_s": 3.19,
+        "http_status": 200,
+        "answered": "self-dploy/MiMo-V2.6-Flash",
+        "said": "I'm MiMo, a large language model developed by Xiaomi's LLM Core Team.",
+        "mismatch": false
+      },
+      {
+        "call": 3,
+        "latency_s": 1.03,
+        "http_status": 429,
+        "error": "[pinned_slot_failed] Pinned slot 'rank34_amd_mimo_flash_k1' failed: Error code: 429 - Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 21 seconds. 请 21 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Wi"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank35_nim_mistral_large4_k1",
+    "label": "Rank #35 - NVIDIA NIM (Mistral Large 4, high)",
+    "provider": "nvidia-nim",
+    "requested_model": "mistralai/mistral-large-4-1t-a52b",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 0.17,
+        "http_status": 410,
+        "error": "[pinned_slot_failed] Pinned slot 'rank35_nim_mistral_large4_k1' failed: Error code: 410 | {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'mistralai/mistral-large-4-1t-a52b' has reached its end of life on 2026-12-15T09:00:00Z and is no longer available.\"} | {\"type\":\"abou"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.23,
+        "http_status": 410,
+        "error": "[pinned_slot_failed] Pinned slot 'rank35_nim_mistral_large4_k1' failed: Error code: 410 | {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'mistralai/mistral-large-4-1t-a52b' has reached its end of life on 2026-12-15T09:00:00Z and is no longer available.\"} | {\"type\":\"abou"
+      },
+      {
+        "call": 3,
+        "latency_s": 0.15,
+        "http_status": 410,
+        "error": "[pinned_slot_failed] Pinned slot 'rank35_nim_mistral_large4_k1' failed: Error code: 410 | {'type': 'about:blank', 'title': 'Gone', 'status': 410, 'detail': \"The model 'mistralai/mistral-large-4-1t-a52b' has reached its end of life on 2026-12-15T09:00:00Z and is no longer available.\"} | {\"type\":\"abou"
+      }
+    ]
+  },
+  {
+    "slot_id": "rank35_inferall_mistral_large4_k1",
+    "label": "Rank #35 - InferAll (Mistral Large 4, high)",
+    "provider": "inferall",
+    "requested_model": "mistralai/mistral-large-4-1t-a52b",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.79,
+        "http_status": 402,
+        "error": "[pinned_slot_failed] Pinned slot 'rank35_inferall_mistral_large4_k1' failed: Error code: 402 - https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"mistralai/mistral-large-4-1t-a52b\"). 25 more at 00:00 UTC, or $5 raises it to 50/day. | {'me"
+      },
+      {
+        "call": 2,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank35_inferall_mistral_large4_k1' is in cooldown (daily_limit) until 2026-12-22T16:04:40.964663+00:00."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.0,
+        "http_status": 429,
+        "error": "[slot_in_cooldown] Pinned slot 'rank35_inferall_mistral_large4_k1' is in cooldown (daily_limit) until 2026-12-22T16:04:40.964663+00:00."
+      }
+    ]
+  },
+  {
+    "slot_id": "rank35_inferall_mistral_large4_k2",
+    "label": "Rank #35 - InferAll #2 (Mistral Large 4, high)",
+    "provider": "inferall-k2",
+    "requested_model": "mistralai/mistral-large-4-1t-a52b",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.18,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 2,
+        "latency_s": 2.75,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      },
+      {
+        "call": 3,
+        "latency_s": 1.67,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  }
+]

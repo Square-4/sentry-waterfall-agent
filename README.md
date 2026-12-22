@@ -63,6 +63,20 @@ The live ladder is `LIVE_LADDER` in `pricing.py`: Kimi K3.1 Pro on NVIDIA NIM, K
 
 What the live traces showed that the mock never could: the InferAll "Kimi K3.1 Pro" route answers as `nvidia/nemotron-3-ultra-550b-a55b` every time. The router logs it as Kimi; only `gen_ai.response.model` on the chat span shows the swap. Live mode flags this as `waterfall.model_mismatch`, and the fixed router puts that slot on a one-hour cooldown.
 
+InferAll documents this: its default `auto` routing may answer a busy free model with another free model and names the real one in the response's `model` field (`X-Inferall-Routing: exact` turns it off). The provider is honest; my router just never read that field.
+
+Set `LIVE_INFERALL_SLOT` to pick which InferAll key the live ladder uses (each account gets 25 free calls a day). Each finished run is kept in `results/live_run_<n>.json`; `python summarize_runs.py` prints medians and ranges across them.
+
+## Route audit: which model does each route really serve?
+
+```powershell
+.\.venv\Scripts\python.exe audit_routes.py --calls 3 --run-tag audit1
+```
+
+`audit_routes.py` reads the router's `/status`, pins each configured route and asks "Which AI model are you?" a few times. Every call is a `gen_ai.chat` span with `gen_ai.request.model` (what the router asked for) and `gen_ai.response.model` (what the provider says answered); each route is one `invoke_agent route-auditor` trace, all in one Sentry conversation. Search spans for `waterfall.model_mismatch:true` to see every swap.
+
+Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls, 45 answers. 9 routes served the model they asked for, 8 served a different one (every InferAll route that answered, all as `nvidia/nemotron-3-ultra-550b-a55b`, 23 of 23 answers), and 28 never answered (`503` busy, `404` no capacity, timeouts, a retired model, daily caps).
+
 ## Files
 
 - `pricing.py`: mock slot ladder (context caps, latencies, prices) and the live ladder
@@ -72,8 +86,11 @@ What the live traces showed that the mock never could: the InferAll "Kimi K3.1 P
 - `telemetry.py`: `sentry-sdk 3.x` helpers (`start_span`, `set_attribute`, `span.status`, `set_conversation_id`)
 - `waterfall_router.py`: routing loop and spillover/cooldown spans
 - `agent.py`: multi-turn triage loop
+- `audit_routes.py`: route auditor (requested vs answered model for every router route)
+- `summarize_runs.py`: medians and ranges across the saved live runs
+- `results/`: saved live run metrics and the route audit
 - `tests/test_agent.py`: unit and span checks
-- `tests/test_live_router.py`: live-mode logic (model swap, all slots failing) against a fake upstream
+- `tests/test_live_router.py`: live-mode logic (model swap, all slots failing, audit verdicts) against a fake upstream
 
 ## License
 

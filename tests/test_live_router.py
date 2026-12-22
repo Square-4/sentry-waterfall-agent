@@ -90,3 +90,17 @@ def test_all_slots_failing_raises_with_attempts():
     with pytest.raises(AllSlotsExhaustedError) as info:
         asyncio.run(go())
     assert [a.status for a in info.value.attempts] == ["http_410"] * len(LIVE_LADDER)
+
+
+def test_audit_verdicts():
+    from audit_routes import _verdict
+
+    assert _verdict([{"http_status": 503}, {"error": "ReadTimeout"}]) == "failed"
+    assert _verdict([{"http_status": 200, "answered": "deepseek-v4.1-flash", "mismatch": False}]) == "honest"
+    assert _verdict(
+        [
+            {"http_status": 200, "answered": "deepseek-v4.1-flash", "mismatch": False},
+            {"http_status": 200, "answered": "nvidia/nemotron-3-ultra-550b-a55b", "mismatch": True},
+        ]
+    ) == "swapped"
+    assert _verdict([{"http_status": 200, "answered": "", "mismatch": False}]) == "no_model_field"
