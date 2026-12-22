@@ -51,9 +51,21 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe run_demo.py --mode both --run-tag live1
 ```
 
+## Live mode: real free models
+
+`--live` runs the same agent and tools against real free-tier models through my own private `llm-waterfall-router` (not published) running on `127.0.0.1:8080`. Each slot pins one route of that router, so real upstream failures (timeouts, `410 Gone`, rate limits) reach the trace untouched.
+
+```powershell
+.\.venv\Scripts\python.exe run_demo.py --live --mode both --run-tag live1
+```
+
+The live ladder is `LIVE_LADDER` in `pricing.py`: Kimi K3.1 Pro on NVIDIA NIM, Kimi K3.1 Pro on InferAll, DeepSeek V4.1 Flash on Zro, and Mistral Large 4 on NVIDIA NIM. Results depend on what the providers do that day. You need a router that accepts these slot ids, so this mode is mainly here to show how the live traces were made.
+
+What the live traces showed that the mock never could: the InferAll "Kimi K3.1 Pro" route answers as `nvidia/nemotron-3-ultra-550b-a55b` every time. The router logs it as Kimi; only `gen_ai.response.model` on the chat span shows the swap. Live mode flags this as `waterfall.model_mismatch`, and the fixed router puts that slot on a one-hour cooldown.
+
 ## Files
 
-- `pricing.py`: slot ladder config, context caps, mock latencies and pricing
+- `pricing.py`: mock slot ladder (context caps, latencies, prices) and the live ladder
 - `cooldown.py`: thread-safe per-slot cooldown state
 - `mock_providers.py`: local FastAPI mock server (`429`, empty SSE `200`, healthy `3.2k` slot, expensive `128k` fallback)
 - `tools.py`: `search_docs`, `read_log_chunk`, `save_incident_summary` (buggy vs fixed validation and truncation)
@@ -61,6 +73,7 @@ Copy-Item .env.example .env
 - `waterfall_router.py`: routing loop and spillover/cooldown spans
 - `agent.py`: multi-turn triage loop
 - `tests/test_agent.py`: unit and span checks
+- `tests/test_live_router.py`: live-mode logic (model swap, all slots failing) against a fake upstream
 
 ## License
 

@@ -17,7 +17,7 @@ from telemetry import (
     start_agent_span,
 )
 from tools import TOOL_DEFINITIONS, execute_tool
-from waterfall_router import AttemptRecord, WaterfallRouter
+from waterfall_router import AllSlotsExhaustedError, AttemptRecord, WaterfallRouter
 
 AGENT_NAME = "waterfall-triage-agent"
 SYSTEM_INSTRUCTIONS = (
@@ -52,6 +52,9 @@ class RunMetrics:
     estimated_cost_usd: float
     winning_slots: list[str] = field(default_factory=list)
     peak_prompt_tokens: int = 0
+    chat_failures_other: int = 0
+    turns_failed: int = 0
+    model_mismatches: int = 0
     saved_summaries: list[dict[str, str]] = field(default_factory=list)
     attempts_log: list[AttemptRecord] = field(default_factory=list)
 
@@ -75,6 +78,9 @@ async def run_triage_conversation(
     chat_attempts_total = 0
     chat_failures_429 = 0
     chat_failures_empty_stream = 0
+    chat_failures_other = 0
+    turns_failed = 0
+    model_mismatches = 0
     skipped_cooldown = 0
     skipped_context = 0
     tool_calls_total = 0
@@ -106,12 +112,37 @@ async def run_triage_conversation(
                 final_assistant_msg: dict[str, Any] | None = None
                 for _hop in range(max_tool_hops_per_turn):
                     # Child span: gen_ai.chat (one per upstream waterfall attempt).
-                    response = await router.complete(
-                        messages=history,
-                        tools=TOOL_DEFINITIONS,
-                        system_instructions=SYSTEM_INSTRUCTIONS,
-                        turn_number=turn_idx,
-                    )
+                    try:
+                        response = await router.complete(
+                            messages=history,
+                            tools=TOOL_DEFINITIONS,
+                            system_instructions=SYSTEM_INSTRUCTIONS,
+                            turn_number=turn_idx,
+                        )
+                    except AllSlotsExhaustedError as exc:
+                        # Every slot failed: end this turn with an error instead of crashing the run.
+                        attempts_log.extend(exc.attempts)
+                        for att in exc.attempts:
+                            if att.status == "skipped_cooldown":
+                                skipped_cooldown += 1
+                            elif att.status == "skipped_context":
+                                skipped_context += 1
+                            else:
+                                chat_attempts_total += 1
+                                if att.status == "http_429":
+                                    chat_failures_429 += 1
+                                elif att.status == "empty_stream":
+                                    chat_failures_empty_stream += 1
+                                else:
+                                    chat_failures_other += 1
+                        turns_failed += 1
+                        set_span_error(agent_span, "AllSlotsExhaustedError", str(exc))
+                        final_assistant_msg = {
+                            "role": "assistant",
+                            "content": "Every model in the waterfall failed for this turn.",
+                        }
+                        history.append(final_assistant_msg)
+                        break
                     attempts_log.extend(response.attempts)
                     for att in response.attempts:
                         if att.status == "skipped_cooldown":
@@ -124,8 +155,12 @@ async def run_triage_conversation(
                                 chat_failures_429 += 1
                             elif att.status == "empty_stream":
                                 chat_failures_empty_stream += 1
+                            elif att.status != "ok":
+                                chat_failures_other += 1
 
                     winning_slots.append(response.slot.slot_id)
+                    if response.model_mismatch:
+                        model_mismatches += 1
                     input_tokens_total += response.input_tokens
                     output_tokens_total += response.output_tokens
                     estimated_cost_usd += response.cost_usd
@@ -210,6 +245,9 @@ async def run_triage_conversation(
         estimated_cost_usd=round(estimated_cost_usd, 6),
         winning_slots=winning_slots,
         peak_prompt_tokens=peak_prompt_tokens,
+        chat_failures_other=chat_failures_other,
+        turns_failed=turns_failed,
+        model_mismatches=model_mismatches,
         saved_summaries=saved_summaries,
         attempts_log=attempts_log,
     )

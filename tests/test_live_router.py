@@ -1,0 +1,92 @@
+"""Live-mode router logic, tested offline with a fake upstream (no real models are called)."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+
+import httpx
+import pytest
+
+from cooldown import CooldownManager
+from pricing import LIVE_LADDER
+from waterfall_router import AllSlotsExhaustedError, WaterfallRouter, _model_mismatch
+
+MESSAGES = [{"role": "user", "content": "hi"}]
+
+
+def _ok(model: str) -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={
+            "id": "r1",
+            "model": model,
+            "choices": [{"message": {"role": "assistant", "content": "ok"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 2},
+        },
+    )
+
+
+def _router(handler, *, use_cooldowns: bool) -> tuple[WaterfallRouter, httpx.AsyncClient]:
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler), base_url="http://router.local")
+    router = WaterfallRouter(
+        http_client=client,
+        cooldowns=CooldownManager(state_path=None),
+        ladder=LIVE_LADDER,
+        base_url="http://router.local",
+        use_cooldowns=use_cooldowns,
+        cooldown_on_empty_stream=use_cooldowns,
+        live=True,
+        timeout_s=5.0,
+    )
+    return router, client
+
+
+def _call(router: WaterfallRouter):
+    return router.complete(messages=MESSAGES, tools=[], system_instructions="", turn_number=1)
+
+
+def test_model_mismatch_detection():
+    assert _model_mismatch("moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3-ultra-550b-a55b")
+    assert not _model_mismatch("deepseek-v4.1-flash", "deepseek-v4.1-flash")
+    assert not _model_mismatch("deepseek-v4.1-flash", "DeepSeek-V4.1-Flash-1017")
+    assert not _model_mismatch("", "anything")
+
+
+def test_swapped_model_is_flagged_then_skipped_when_fixed():
+    def handler(request: httpx.Request) -> httpx.Response:
+        model = json.loads(request.content)["model"]
+        if "nim_kimi" in model:
+            return httpx.Response(504, json={"error": {"message": "timed out", "code": "pinned_slot_failed"}})
+        if "inferall_kimi" in model:
+            return _ok("nvidia/nemotron-3-ultra-550b-a55b")
+        return _ok("deepseek-v4.1-flash")
+
+    async def go():
+        router, client = _router(handler, use_cooldowns=True)
+        async with client:
+            first = await _call(router)
+            second = await _call(router)
+        return first, second
+
+    first, second = asyncio.run(go())
+    assert first.slot.slot_id == "live-2-kimi-k31-pro-inferall"
+    assert first.model_mismatch is True
+    # The fixed router cools both the failing slot and the swapped one, so the next call goes to DeepSeek.
+    assert second.slot.slot_id == "live-3-deepseek-v41-flash-zro"
+    assert second.model_mismatch is False
+    assert [a.status for a in second.attempts[:2]] == ["skipped_cooldown", "skipped_cooldown"]
+
+
+def test_all_slots_failing_raises_with_attempts():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(410, json={"error": {"message": "end of life", "code": "pinned_slot_failed"}})
+
+    async def go():
+        router, client = _router(handler, use_cooldowns=False)
+        async with client:
+            await _call(router)
+
+    with pytest.raises(AllSlotsExhaustedError) as info:
+        asyncio.run(go())
+    assert [a.status for a in info.value.attempts] == ["http_410"] * len(LIVE_LADDER)

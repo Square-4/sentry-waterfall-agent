@@ -15,7 +15,8 @@ class SlotSpec:
     input_usd_per_1m: float
     output_usd_per_1m: float
     simulated_latency_s: float
-    behavior: str = "healthy"  # healthy | rate_limit_429 | empty_sse_stream
+    behavior: str = "healthy"  # healthy | rate_limit_429 | empty_sse_stream | live
+    upstream_model: str = ""  # live mode: the model the router asks the provider for
 
 
 DEFAULT_LADDER: tuple[SlotSpec, ...] = (
@@ -65,7 +66,63 @@ DEFAULT_LADDER: tuple[SlotSpec, ...] = (
     ),
 )
 
-SLOTS_BY_ID: dict[str, SlotSpec] = {s.slot_id: s for s in DEFAULT_LADDER}
+# Live mode: real free-tier slots on my own llm-waterfall-router (127.0.0.1:8080).
+# Each model_id pins one slot of that router, so real upstream errors pass straight through.
+# The order follows the router's own rank (its Intelligence Index position), best model first.
+# Prices are 0: these are free tiers, so the real money cost is $0. Token counts come from
+# the providers' own usage reports.
+LIVE_LADDER: tuple[SlotSpec, ...] = (
+    SlotSpec(
+        slot_id="live-1-kimi-k31-pro-nim",
+        rank=12,
+        provider_name="nvidia-nim",
+        model_id="rank12_nim_kimi_k31_pro_k1",
+        context_limit=1_048_576,
+        input_usd_per_1m=0.0,
+        output_usd_per_1m=0.0,
+        simulated_latency_s=0.0,
+        behavior="live",
+        upstream_model="moonshotai/kimi-k3.1-pro",
+    ),
+    SlotSpec(
+        slot_id="live-2-kimi-k31-pro-inferall",
+        rank=12,
+        provider_name="inferall",
+        model_id="rank12_inferall_kimi_k31_pro_k1",
+        context_limit=1_048_576,
+        input_usd_per_1m=0.0,
+        output_usd_per_1m=0.0,
+        simulated_latency_s=0.0,
+        behavior="live",
+        upstream_model="moonshotai/kimi-k3.1-pro",
+    ),
+    SlotSpec(
+        slot_id="live-3-deepseek-v41-flash-zro",
+        rank=20,
+        provider_name="zro",
+        model_id="rank20_zro_deepseek_v41_flash_k1",
+        context_limit=1_048_576,
+        input_usd_per_1m=0.0,
+        output_usd_per_1m=0.0,
+        simulated_latency_s=0.0,
+        behavior="live",
+        upstream_model="deepseek-v4.1-flash",
+    ),
+    SlotSpec(
+        slot_id="live-4-mistral-large4-nim",
+        rank=35,
+        provider_name="nvidia-nim",
+        model_id="rank35_nim_mistral_large4_k1",
+        context_limit=262_144,
+        input_usd_per_1m=0.0,
+        output_usd_per_1m=0.0,
+        simulated_latency_s=0.0,
+        behavior="live",
+        upstream_model="mistralai/mistral-large-4-1t-a52b",
+    ),
+)
+
+SLOTS_BY_ID: dict[str, SlotSpec] = {s.slot_id: s for s in DEFAULT_LADDER + LIVE_LADDER}
 
 
 def estimate_cost_usd(slot_id: str, input_tokens: int, output_tokens: int) -> float:
