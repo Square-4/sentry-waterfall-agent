@@ -1,0 +1,131 @@
+[
+  {
+    "slot_id": "moonshotai/kimi-k3.1-pro",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "moonshotai/kimi-k3.1-pro",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 60.98,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 60.61,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 60.63,
+        "error": "ReadTimeout: "
+      }
+    ]
+  },
+  {
+    "slot_id": "z-ai/glm-5.3",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 1.87,
+        "http_status": 402,
+        "error": "[billing_required] https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"z-ai/glm-5.3\"). 25 more at 00:00 UTC, or $5 raises it to 50/day."
+      },
+      {
+        "call": 2,
+        "latency_s": 0.72,
+        "http_status": 410,
+        "error": "Upstream provider error (410): The model 'z-ai/glm-5.3' has reached its end of life on 2026-10-28T08:00:00Z and is no longer available."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.57,
+        "http_status": 429,
+        "error": "[trial_rpm_exceeded] Free-trial keys are limited to 10 requests/minute (free-model capacity is shared). Retry in 59s, or finish your $5 starter pack at https://inferall.ai/billing for full-speed access."
+      }
+    ]
+  },
+  {
+    "slot_id": "minimaxai/minimax-m3.1-flash",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "minimaxai/minimax-m3.1-flash",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 60.93,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 60.66,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 60.58,
+        "error": "ReadTimeout: "
+      }
+    ]
+  },
+  {
+    "slot_id": "z-ai/glm-5.3-flash",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3-flash",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 1.87,
+        "http_status": 402,
+        "error": "[billing_required] https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"z-ai/glm-5.3-flash\"). 25 more at 00:00 UTC, or $5 raises it to 50/day."
+      },
+      {
+        "call": 2,
+        "latency_s": 0.44,
+        "http_status": 402,
+        "error": "[billing_required] https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"z-ai/glm-5.3-flash\"). 25 more at 00:00 UTC, or $5 raises it to 50/day."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.43,
+        "http_status": 402,
+        "error": "[billing_required] https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"z-ai/glm-5.3-flash\"). 25 more at 00:00 UTC, or $5 raises it to 50/day."
+      }
+    ]
+  },
+  {
+    "slot_id": "mistralai/mistral-large-4-1t-a52b",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "mistralai/mistral-large-4-1t-a52b",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 1.91,
+        "http_status": 410,
+        "error": "Upstream provider error (410): The model 'mistralai/mistral-large-4-1t-a52b' has reached its end of life on 2026-12-15T09:00:00Z and is no longer available."
+      },
+      {
+        "call": 2,
+        "latency_s": 0.38,
+        "http_status": 402,
+        "error": "[billing_required] https://inferall.ai/billing?src=402_cap - 25/25 free calls used today. Cap is per account, not per model (model=\"mistralai/mistral-large-4-1t-a52b\"). 25 more at 00:00 UTC, or $5 raises it to 50/day."
+      },
+      {
+        "call": 3,
+        "latency_s": 0.71,
+        "http_status": 410,
+        "error": "Upstream provider error (410): The model 'mistralai/mistral-large-4-1t-a52b' has reached its end of life on 2026-12-15T09:00:00Z and is no longer available."
+      }
+    ]
+  }
+]

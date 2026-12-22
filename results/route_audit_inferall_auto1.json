@@ -1,0 +1,87 @@
+[
+  {
+    "slot_id": "moonshotai/kimi-k3.1-pro",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "moonshotai/kimi-k3.1-pro",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 4.52,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "z-ai/glm-5.3",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 3.89,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "minimaxai/minimax-m3.1-flash",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "minimaxai/minimax-m3.1-flash",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 17.96,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "z-ai/glm-5.3-flash",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3-flash",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 20.09,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+        "mismatch": true
+      }
+    ]
+  },
+  {
+    "slot_id": "mistralai/mistral-large-4-1t-a52b",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "mistralai/mistral-large-4-1t-a52b",
+    "verdict": "swapped",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 2.92,
+        "http_status": 200,
+        "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+        "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+        "mismatch": true
+      }
+    ]
+  }
+]

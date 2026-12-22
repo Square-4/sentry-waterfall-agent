@@ -1,11 +1,13 @@
-"""Audit every route of a local llm-waterfall-router: which model actually answers?
+"""Which model actually answers? Audit any OpenAI-compatible API, or every route of my router.
 
-For each configured slot, send the same small request a few times with the slot pinned,
-then compare the model the router asked the provider for with the model the provider
-says answered (`model` in the response). Every call is a Sentry `gen_ai.chat` span, so
-the swaps show up in Sentry's Agents views next to the agent runs.
+Send the same small request a few times per model, then compare the model that was requested
+with the model the provider says answered (`model` in the response). Every call is a Sentry
+`gen_ai.chat` span, so the swaps show up in Sentry's Agents views next to the agent runs.
 
-Usage:
+Any OpenAI-compatible provider or gateway:
+    python audit_routes.py --base-url https://api.example.com/v1 --api-key-env MY_KEY --models model-a,model-b
+
+Every route of a local llm-waterfall-router (pins each slot, so no fallback):
     python audit_routes.py --calls 3 --run-tag audit1
 """
 
@@ -43,11 +45,12 @@ def _strip_source_note(text: str) -> str:
 
 async def _audit_slot(
     client: httpx.AsyncClient,
-    router_url: str,
+    chat_url: str,
     slot: dict[str, Any],
     calls: int,
     timeout_s: float,
     conversation_id: str,
+    headers: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     slot_id = slot["slot_id"]
     requested = str(slot.get("model_id") or "")
@@ -80,14 +83,16 @@ async def _audit_slot(
                     "gen_ai.provider.name": str(slot.get("provider") or ""),
                     "waterfall.router_slot": slot_id,
                     "waterfall.audit_call": i + 1,
+                    "waterfall.audit_variant": str(slot.get("variant") or "default"),
                 },
             ) as span:
                 set_span_json(span, "gen_ai.input.messages", messages)
                 row: dict[str, Any] = {"call": i + 1}
                 try:
                     resp = await client.post(
-                        f"{router_url}/v1/chat/completions",
+                        chat_url,
                         json={"model": slot_id, "messages": messages, "max_tokens": 200},
+                        headers=headers,
                         timeout=timeout_s,
                     )
                     row["latency_s"] = round(time.perf_counter() - t0, 2)
@@ -150,14 +155,45 @@ def _verdict(results: list[dict[str, Any]]) -> str:
     return "honest"
 
 
-async def main_async(args: argparse.Namespace) -> None:
+def _parse_headers(pairs: list[str]) -> dict[str, str]:
+    headers: dict[str, str] = {}
+    for pair in pairs:
+        name, sep, value = pair.partition(":")
+        if not sep or not name.strip():
+            raise SystemExit(f"--header needs 'Name: value', got {pair!r}")
+        headers[name.strip()] = value.strip()
+    return headers
+
+
+async def _targets(client: httpx.AsyncClient, args: argparse.Namespace) -> tuple[str, list[dict[str, Any]], dict[str, str]]:
+    """Return (chat URL, things to audit, request headers) for a provider or for my router."""
+    headers = _parse_headers(args.header)
+    if args.base_url:
+        base = args.base_url.strip().rstrip("/")
+        models = [m.strip() for m in args.models.split(",") if m.strip()]
+        if not models:
+            raise SystemExit("--base-url needs --models model-a,model-b")
+        if args.api_key_env:
+            key = os.getenv(args.api_key_env, "").strip()
+            if not key:
+                raise SystemExit(f"Environment variable {args.api_key_env} is empty")
+            headers["Authorization"] = f"Bearer {key}"
+        provider = args.provider or httpx.URL(base).host
+        slots = [{"slot_id": m, "model_id": m, "provider": provider, "variant": args.variant} for m in models]
+        return f"{base}/chat/completions", slots, headers
+
     router_url = os.getenv("LIVE_ROUTER_URL", "http://127.0.0.1:8080").strip().rstrip("/")
+    status = (await client.get(f"{router_url}/status", timeout=15)).json()
+    slots = [s for s in status["slots"] if s.get("configured")]
+    if args.only:
+        slots = [s for s in slots if any(k in s["slot_id"] for k in args.only.split(","))]
+    return f"{router_url}/v1/chat/completions", slots, headers
+
+
+async def main_async(args: argparse.Namespace) -> None:
     async with httpx.AsyncClient() as client:
-        status = (await client.get(f"{router_url}/status", timeout=15)).json()
-        slots = [s for s in status["slots"] if s.get("configured")]
-        if args.only:
-            slots = [s for s in slots if any(k in s["slot_id"] for k in args.only.split(","))]
-        print(f"[audit] {len(slots)} configured routes, {args.calls} calls each, via {router_url}")
+        chat_url, slots, headers = await _targets(client, args)
+        print(f"[audit] {len(slots)} routes, {args.calls} calls each, via {chat_url}")
         sem = asyncio.Semaphore(args.parallel)
         conversation_id = f"conv_route_audit_{args.run_tag}"
 
@@ -165,7 +201,9 @@ async def main_async(args: argparse.Namespace) -> None:
             async with sem:
                 # Each route gets its own scope so concurrent audits never share a trace.
                 with sentry_sdk.isolation_scope():
-                    return await _audit_slot(client, router_url, slot, args.calls, args.timeout, conversation_id)
+                    return await _audit_slot(
+                        client, chat_url, slot, args.calls, args.timeout, conversation_id, headers
+                    )
 
         report = await asyncio.gather(*(one(s) for s in slots))
 
@@ -193,6 +231,12 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=45.0)
     parser.add_argument("--run-tag", default="audit1")
     parser.add_argument("--only", default="", help="Comma-separated substrings of slot ids to audit (default: all).")
+    parser.add_argument("--base-url", default="", help="Audit this OpenAI-compatible API (e.g. https://host/v1) instead of my router.")
+    parser.add_argument("--models", default="", help="Comma-separated model names to request (with --base-url).")
+    parser.add_argument("--api-key-env", default="", help="Name of the environment variable that holds the API key.")
+    parser.add_argument("--header", action="append", default=[], help="Extra request header 'Name: value'. Repeatable.")
+    parser.add_argument("--provider", default="", help="Provider name to show in Sentry (default: the host name).")
+    parser.add_argument("--variant", default="default", help="Label for this run's settings, saved on every span.")
     args = parser.parse_args()
 
     live = init_sentry(

@@ -73,9 +73,21 @@ Set `LIVE_INFERALL_SLOT` to pick which InferAll key the live ladder uses (each a
 .\.venv\Scripts\python.exe audit_routes.py --calls 3 --run-tag audit1
 ```
 
-`audit_routes.py` reads the router's `/status`, pins each configured route and asks "Which AI model are you?" a few times. Every call is a `gen_ai.chat` span with `gen_ai.request.model` (what the router asked for) and `gen_ai.response.model` (what the provider says answered); each route is one `invoke_agent route-auditor` trace, all in one Sentry conversation. In Explore → Traces, search spans for `gen_ai.response.model:*nemotron*` to see every swap.
+That audits my router. To audit any other OpenAI-compatible provider or gateway, give it the address, the models, and the name of the environment variable that holds your key:
+
+```powershell
+.\.venv\Scripts\python.exe audit_routes.py --base-url https://api.example.com/v1 --api-key-env MY_KEY --models model-a,model-b --run-tag check1
+```
+
+`--header "Name: value"` adds request headers and `--variant` labels the run on every span, so two settings can be compared in Sentry.
+
+In router mode, `audit_routes.py` reads the router's `/status`, pins each configured route and asks "Which AI model are you?" a few times. Every call is a `gen_ai.chat` span with `gen_ai.request.model` (what the router asked for) and `gen_ai.response.model` (what the provider says answered); each route is one `invoke_agent route-auditor` trace, all in one Sentry conversation. In Explore → Traces, search spans for `gen_ai.response.model:*nemotron*` to see every swap.
 
 Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls, 45 answers. 9 routes served the model they asked for, 8 served a different one (every InferAll route that answered, all as `nvidia/nemotron-3-ultra-550b-a55b`, 23 of 23 answers), and 28 never answered (`503` busy or no provider, `404` not free right now, timeouts, a retired model, daily caps).
+
+### What the swap was hiding
+
+The five swapped models were then requested from InferAll directly, with its default routing and with `X-Inferall-Routing: exact` (`results/route_audit_inferall_auto1.json`, `results/route_audit_inferall_exact1.json`). Default: 5 of 5 answered as Nemotron. Exact: GLM-5.3 returned `410` (end of life 2026-10-28), Mistral Large 4 returned `410` (end of life 2026-12-15), Kimi K3.1 Pro and MiniMax M3.1 Flash gave no answer within 60 s (3 of 3 each). GLM-5.3 Flash is untested because the account's daily free limit was reached, which also cut short some GLM-5.3 and Mistral calls.
 
 ## Files
 
@@ -86,7 +98,7 @@ Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls,
 - `telemetry.py`: `sentry-sdk 3.x` helpers (`start_span`, `set_attribute`, `span.status`, `set_conversation_id`)
 - `waterfall_router.py`: routing loop and spillover/cooldown spans
 - `agent.py`: multi-turn triage loop
-- `audit_routes.py`: route auditor (requested vs answered model for every router route)
+- `audit_routes.py`: route auditor (requested vs answered model, for my router or any OpenAI-compatible API)
 - `summarize_runs.py`: medians and ranges across the saved live runs
 - `results/`: saved live run metrics and the route audit
 - `tests/test_agent.py`: unit and span checks

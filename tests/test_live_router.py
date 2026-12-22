@@ -104,3 +104,32 @@ def test_audit_verdicts():
         ]
     ) == "swapped"
     assert _verdict([{"http_status": 200, "answered": "", "mismatch": False}]) == "no_model_field"
+
+
+def test_audit_any_openai_compatible_provider(monkeypatch):
+    import argparse
+
+    from audit_routes import _audit_slot, _targets
+
+    monkeypatch.setenv("MY_KEY", "test-key")
+    args = argparse.Namespace(
+        base_url="https://llm.test/v1/", models="kimi-k3.1-pro, glm-5.3", api_key_env="MY_KEY",
+        header=["X-Routing: exact"], provider="", variant="exact", only="",
+    )
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return httpx.Response(200, json={"model": "nemotron-3-ultra", "choices": [{"message": {"content": "hi"}}]})
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            url, slots, headers = await _targets(client, args)
+            return url, slots, await _audit_slot(client, url, slots[0], 1, 5, "conv_test", headers)
+
+    url, slots, report = asyncio.run(go())
+    assert url == "https://llm.test/v1/chat/completions"
+    assert [s["model_id"] for s in slots] == ["kimi-k3.1-pro", "glm-5.3"]
+    assert seen[0].headers["authorization"] == "Bearer test-key"
+    assert seen[0].headers["x-routing"] == "exact"
+    assert report["verdict"] == "swapped"
