@@ -73,9 +73,9 @@ Set `LIVE_INFERALL_SLOT` to pick which InferAll key the live ladder uses (each a
 .\.venv\Scripts\python.exe audit_routes.py --calls 3 --run-tag audit1
 ```
 
-`audit_routes.py` reads the router's `/status`, pins each configured route and asks "Which AI model are you?" a few times. Every call is a `gen_ai.chat` span with `gen_ai.request.model` (what the router asked for) and `gen_ai.response.model` (what the provider says answered); each route is one `invoke_agent route-auditor` trace, all in one Sentry conversation. Search spans for `waterfall.model_mismatch:true` to see every swap.
+`audit_routes.py` reads the router's `/status`, pins each configured route and asks "Which AI model are you?" a few times. Every call is a `gen_ai.chat` span with `gen_ai.request.model` (what the router asked for) and `gen_ai.response.model` (what the provider says answered); each route is one `invoke_agent route-auditor` trace, all in one Sentry conversation. In Explore → Traces, search spans for `gen_ai.response.model:*nemotron*` to see every swap.
 
-Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls, 45 answers. 9 routes served the model they asked for, 8 served a different one (every InferAll route that answered, all as `nvidia/nemotron-3-ultra-550b-a55b`, 23 of 23 answers), and 28 never answered (`503` busy, `404` no capacity, timeouts, a retired model, daily caps).
+Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls, 45 answers. 9 routes served the model they asked for, 8 served a different one (every InferAll route that answered, all as `nvidia/nemotron-3-ultra-550b-a55b`, 23 of 23 answers), and 28 never answered (`503` busy or no provider, `404` not free right now, timeouts, a retired model, daily caps).
 
 ## Files
 
