@@ -63,6 +63,10 @@ The live ladder is `LIVE_LADDER` in `pricing.py`: Kimi K3.1 Pro on NVIDIA NIM, K
 
 What the live traces showed that the mock never could: the InferAll "Kimi K3.1 Pro" route answers as `nvidia/nemotron-3-ultra-550b-a55b` every time. The router logs it as Kimi; only `gen_ai.response.model` on the chat span shows the swap. Live mode flags this as `waterfall.model_mismatch`, and the fixed router puts that slot on a one-hour cooldown.
 
+To be told about swaps, create a Sentry metric monitor on spans with the filter `has:waterfall.model_mismatch_detail`, counted per hour, threshold above 0. A dashboard table of `gen_ai.request.model`, `gen_ai.response.model` and `count(spans)` with the same filter shows who really answered:
+
+![Dashboard of requested model vs model that answered](docs/screenshots/10-model-swap-dashboard.png)
+
 InferAll documents this: its default `auto` routing may answer a busy free model with another free model and names the real one in the response's `model` field (`X-Inferall-Routing: exact` turns it off). The provider is honest; my router just never read that field.
 
 Set `LIVE_INFERALL_SLOT` to pick which InferAll key the live ladder uses (each account gets 25 free calls a day). Each finished run is kept in `results/live_run_<n>.json`; `python summarize_runs.py` prints medians and ranges across them.
