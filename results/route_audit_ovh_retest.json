@@ -1,0 +1,521 @@
+[
+ {
+  "slot_id": "Olala-v1.0-mini-7A1B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Olala-v1.0-mini-7A1B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.25,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.05,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.21,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "laguna-xs-2.1",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "laguna-xs-2.1",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.42,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.72,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.89,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Olala-v1.0-summarise",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Olala-v1.0-summarise",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.66,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.29,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.39,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "DeepSeek-V4.1-Flash-1017",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "DeepSeek-V4.1-Flash-1017",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.32,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.98,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.8,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "nemotron3-nano-30b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "nemotron3-nano-30b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.18,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.15,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.81,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen2.5-VL-72B-Instruct",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen2.5-VL-72B-Instruct",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.84,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.39,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.43,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.8-27B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.8-27B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.61,
+    "http_status": 200,
+    "answered": "Qwen3.8-27B",
+    "said": "I'm Qwen (Tongyi Qianwen), developed by Alibaba Group's Tongyi Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.73,
+    "http_status": 200,
+    "answered": "Qwen3.8-27B",
+    "said": "I am Qwen, developed by Alibaba Group.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.54,
+    "http_status": 200,
+    "answered": "Qwen3.8-27B",
+    "said": "I'm Qwen, developed by Alibaba Group.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "Meta-Llama-3_3-70B-Instruct",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Meta-Llama-3_3-70B-Instruct",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.85,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.81,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.91,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "qwen3-vl-30b-a3b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "qwen3-vl-30b-a3b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.66,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.67,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.76,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "gpt-oss-120b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "gpt-oss-120b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.96,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 3.21,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 6.29,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "qwen3.6-35b-a3b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "qwen3.6-35b-a3b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.71,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.59,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.1,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "nemotron3-omni-30b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "nemotron3-omni-30b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 8.71,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 2.38,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 4.96,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Mistral-Small-3.2-24B-Instruct-2506",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Mistral-Small-3.2-24B-Instruct-2506",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 7.22,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 5.93,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.33,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.6-27B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.6-27B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.7,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.68,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.6,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Olala-v1.0-translate",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Olala-v1.0-translate",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.08,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.8,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.35,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.5-9B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.5-9B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.51,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.11,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.42,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "gpt-oss-20b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "gpt-oss-20b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 4.05,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.9,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 7.78,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "gemma-4-26b-a4b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "gemma-4-26b-a4b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.31,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.79,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.95,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.5-397B-A17B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.5-397B-A17B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.64,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.18,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.81,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ }
+]
