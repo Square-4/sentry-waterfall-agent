@@ -102,7 +102,7 @@ footer{background:#00463c;color:#cfe3dc;font-size:15px}footer a{color:#fff}
 <h2>Was InferAll an outlier? 86 more free routes</h2>
 <p id="widesum"></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Provider</th><th>Routes</th><th>Right model</th><th>Different name</th><th>No answer</th><th>Answers</th></tr></thead><tbody id="wide"></tbody></table></div>
-<p class="note">Probed directly on 23 December 2026, three text calls per route (11 models overlap with the router audit above; across both audits that is 101 unique provider/model pairs across 10 providers). The one changed name was NVIDIA NIM's <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code> answering as <code>private/nvidia/nemotron-3.5-super-120b-a12b</code> on 3 of 3 calls. Only text was sent, not an image, so it could be an internal alias or a non-VL model.</p>
+<p class="note">Probed directly on 23 December 2026, three text calls per route (11 models overlap with the router audit above; across both audits that is 101 unique provider/model pairs across 10 providers). The one changed name was NVIDIA NIM's <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code> answering as <code>private/nvidia/nemotron-3.5-super-120b-a12b</code> on 3 of 3 text calls (and a 4th control call). Its <code>/models</code> list has only the <code>-vl-</code> model, and three image probes returned <code>503</code> (content safety screening unavailable), so image handling could not be verified.</p>
 </div></section>
 
 <section class="band check"><div class="in">
