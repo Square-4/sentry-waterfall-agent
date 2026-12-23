@@ -49,6 +49,7 @@ def test_real_swaps_are_flagged(asked, answered):
         ("claude-sonnet-4-5@20250929", "claude-sonnet-4-5-20250929"),
         ("us.anthropic.claude-sonnet-4-5-20250929-v1:0", "claude-sonnet-4-5-20250929"),
         ("openrouter/auto", "nvidia/nemotron-3-ultra-550b-a55b"),
+        ("https://my-endpoint.example/v1", "gpt-4o"),
         ("gpt-4o", None),
         (None, "gpt-4o"),
     ],

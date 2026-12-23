@@ -1,0 +1,58 @@
+diff --git a/sentry_sdk/integrations/openai_agents/patches/models.py b/sentry_sdk/integrations/openai_agents/patches/models.py
+index dbaebf0..89a24ef 100644
+--- a/sentry_sdk/integrations/openai_agents/patches/models.py
++++ b/sentry_sdk/integrations/openai_agents/patches/models.py
+@@ -55,6 +55,24 @@ def _inject_trace_propagation_headers(
+                 headers[key] = value
+ 
+ 
++class _ResponseModelStream:
++    """Pass-through for a Chat Completions stream that remembers `chunk.model`."""
++
++    def __init__(self, stream: "Any", captured: "dict[str, str]") -> None:
++        self._stream = stream
++        self._captured = captured
++
++    def __getattr__(self, name: str) -> "Any":
++        return getattr(self._stream, name)
++
++    async def __aiter__(self) -> "Any":
++        async for chunk in self._stream:
++            model = getattr(chunk, "model", None)
++            if model:
++                self._captured["model"] = str(model)
++            yield chunk
++
++
+ def _get_model(
+     original_get_model: "Callable[..., agents.Model]",
+     agent: "agents.Agent",
+@@ -74,6 +92,10 @@ def _get_model(
+     request_model_name = model.model if hasattr(model, "model") else str(model)
+     agent._sentry_request_model = request_model_name
+ 
++    # The model named by the provider in streamed chunks. The Agents SDK builds the final
++    # streamed Response from the *requested* name, so it can't be read from there.
++    streamed: "dict[str, str]" = {}
++
+     # Wrap _fetch_response if it exists (for OpenAI models) to capture response model
+     if hasattr(model, "_fetch_response"):
+         original_fetch_response = model._fetch_response
+@@ -81,6 +103,8 @@ def _get_model(
+         @wraps(original_fetch_response)
+         async def wrapped_fetch_response(*args: "Any", **kwargs: "Any") -> "Any":
+             response = await original_fetch_response(*args, **kwargs)
++            if isinstance(response, tuple) and len(response) == 2:
++                return response[0], _ResponseModelStream(response[1], streamed)
+             if hasattr(response, "model") and response.model:
+                 agent._sentry_response_model = str(response.model)
+             return response
+@@ -163,7 +187,7 @@ def _get_model(
+ 
+                 # Update span with response data (usage, output, model)
+                 if streaming_response:
+-                    response_model = (
++                    response_model = streamed.pop("model", None) or (
+                         str(streaming_response.model)
+                         if hasattr(streaming_response, "model")
+                         and streaming_response.model

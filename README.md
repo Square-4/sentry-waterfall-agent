@@ -104,7 +104,7 @@ The five swapped models were then requested from InferAll directly, with its def
 
 ### Is swapping common? (8 more free providers)
 
-To test whether InferAll was just doing what every free provider does, I ran the same 3-call check directly against 86 free routes on 8 other providers on 23 Dec 2026 (`results/route_audit_wide.json`): 258 calls, 118 answers. 54 routes returned the requested model (including dated pins and `-latest` choices), 31 gave no answer, and only 1 changed its name: NVIDIA NIM's `nvidia/nemotron-3.5-super-vl-120b-a12b` answered as `private/nvidia/nemotron-3.5-super-120b-a12b` on 3 of 3 text calls (and a 4th text control later). Its `/models` list contains only the `-vl-` model, not a text-only sibling, and three image probes returned `503` (`content safety screening is temporarily unavailable`), so image support could not be verified. 11 of those routes overlapped the router audit above; combined across both audits that is 101 unique provider/model pairs across 10 providers (131 route checks, 393 calls, 163 answers).
+To test whether InferAll was just doing what every free provider does, I ran the same check directly against 86 free models on 8 other providers on 23 Dec 2026 (`results/route_audit_wide.json`): 258 calls, 136 answers. 60 returned the requested model (including dated pins and `-latest` choices), 25 gave no answer, and 1 changed its name: NVIDIA NIM's `nvidia/nemotron-3.5-super-vl-120b-a12b` answered as `private/nvidia/nemotron-3.5-super-120b-a12b`. That could be an alias; image requests, which would settle it, all returned `503`. 21 of the 60 rest on a single answer, because I hit the provider's rate limit. Models marked `retested` in the file were asked again one at a time, because the first run went over the provider's rate limit.
 
 ## Catch swaps in your own agent
 
@@ -119,6 +119,21 @@ sentry_sdk.init(dsn="...", traces_sample_rate=1.0, before_send_span=model_swap_g
 
 Swapped spans get `model_swap.detected` and `model_swap.detail` (`"asked -> answered"`). Search or alert on `has:model_swap.detail`. Dated or numbered versions of the same model are not flagged. Use `model_swap_guard(same=[("my-alias", "gpt-5.5")])` for your own aliases and `then=` to keep an existing `before_send_span` hook.
 
+### Where it can't help: swaps Sentry itself doesn't see
+
+The hook compares the two names Sentry recorded, so it is only as good as those names. `check_integrations.py` points nine AI libraries at a local server that always answers as a different model, and reads back what Sentry recorded. It needs no API keys. Results with `sentry-sdk` 3.1.0 on 23 Dec 2026 (`results/integration_check.json`):
+
+| Library | Normal call | Streaming call |
+|---|---|---|
+| openai, anthropic, langchain, pydantic-ai | real model | real model |
+| huggingface_hub (with `base_url`) | real model, but the server's URL as the requested one | same |
+| **openai-agents** (Chat Completions) | real model | **shows the requested model as the one that answered** |
+| **litellm** | real model | **shows the requested model** (LiteLLM's own stream chunks already carry that name) |
+| google-genai | real model | answering model missing ([#5812](https://github.com/getsentry/sentry-python/issues/5812)) |
+| mistralai | answering model missing ([#7999](https://github.com/getsentry/sentry-python/issues/7999)) | no span for `chat.stream` |
+
+`check_live_streaming.py` repeats the openai-agents case against a real provider and also saves the name from the raw HTTP response. Asking InferAll for Kimi K3.1 Pro, Nemotron answered every time; Sentry recorded Nemotron for the normal call and Kimi for the streaming one (`results/live_streaming_check.json`). The Agents SDK builds its final streamed response from the requested name, and the integration copies it. The real name is only in the chunks. `patches/sentry-openai-agents-streaming.diff` reads it from there. Sentry's bot drafted a similar fix in October ([#7810](https://github.com/getsentry/sentry-python/pull/7810)), which was closed without being merged.
+
 ## Files
 
 - `sentry_model_swap.py`: the drop-in swap detector
@@ -130,6 +145,9 @@ Swapped spans get `model_swap.detected` and `model_swap.detail` (`"asked -> answ
 - `telemetry.py`: `sentry-sdk 3.x` helpers (`start_span`, `set_attribute`, `span.status`, `set_conversation_id`)
 - `waterfall_router.py`: routing loop and spillover/cooldown spans
 - `agent.py`: multi-turn triage loop
+- `check_integrations.py`: which Sentry AI integrations record the model that really answered
+- `check_live_streaming.py`: the same question against a real provider, using the OpenAI Agents SDK
+- `patches/`: a small local fix for the openai-agents streaming case
 - `audit_routes.py`: route auditor (requested vs answered model, for my router or any OpenAI-compatible API)
 - `summarize_runs.py`: medians and ranges across the saved live runs
 - `results/`: saved live run metrics and the route audit

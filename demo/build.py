@@ -97,6 +97,7 @@ def main() -> None:
     data = {
         "routes": routes("route_audit_audit1.json"),
         "wide": routes("route_audit_wide.json"),
+        "libs": json.loads((RESULTS / "integration_check.json").read_text(encoding="utf-8")),
         "exact": exact_test(),
         "runs": live_runs(),
     }

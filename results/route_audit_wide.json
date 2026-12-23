@@ -147,27 +147,34 @@
   "label": null,
   "provider": "amd-token-factory",
   "requested_model": "GLM-5.3-Flash",
-  "verdict": "failed",
+  "verdict": "honest",
   "calls": [
    {
     "call": 1,
-    "latency_s": 0.5,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 40 seconds. 请 40 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 10.57,
+    "http_status": 200,
+    "answered": "self-dploy/GLM-5.3-Flash",
+    "said": "I'm GLM, a large language model developed by Z.ai.",
+    "mismatch": false
    },
    {
     "call": 2,
-    "latency_s": 2.22,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 34 seconds. 请 34 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 17.97,
+    "http_status": 200,
+    "answered": "self-dploy/GLM-5.3-Flash",
+    "said": "I'm GLM, a large language model developed by Z.ai.",
+    "mismatch": false
    },
    {
     "call": 3,
-    "latency_s": 0.41,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 29 seconds. 请 29 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 19.92,
+    "http_status": 200,
+    "answered": "self-dploy/GLM-5.3-Flash",
+    "said": "I am the GLM language model, developed and trained by Z.ai.",
+    "mismatch": false
    }
-  ]
+  ],
+  "retested": "one at a time, because the first run hit the provider's rate limit"
  },
  {
   "slot_id": "Hy4-flash",
@@ -203,81 +210,102 @@
   "label": null,
   "provider": "amd-token-factory",
   "requested_model": "MiMo-V2.6-Flash",
-  "verdict": "failed",
+  "verdict": "honest",
   "calls": [
    {
     "call": 1,
-    "latency_s": 0.91,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 24 seconds. 请 24 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 25.42,
+    "http_status": 200,
+    "answered": "self-dploy/MiMo-V2.6-Flash",
+    "said": "I am MiMo, made by Xiaomi's LLM Core Team.",
+    "mismatch": false
    },
    {
     "call": 2,
-    "latency_s": 1.96,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 19 seconds. 请 19 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 35.98,
+    "http_status": 200,
+    "answered": "self-dploy/MiMo-V2.6-Flash",
+    "said": "I'm MiMo, a large language model developed by Xiaomi's LLM Core Team.",
+    "mismatch": false
    },
    {
     "call": 3,
-    "latency_s": 5.7,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 14 seconds. 请 14 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 20.11,
+    "http_status": 200,
+    "answered": "self-dploy/MiMo-V2.6-Flash",
+    "said": "I'm MiMo, a large language model developed by Xiaomi's LLM Core Team.",
+    "mismatch": false
    }
-  ]
+  ],
+  "retested": "one at a time, because the first run hit the provider's rate limit"
  },
  {
   "slot_id": "MiniCPM5-2B",
   "label": null,
   "provider": "amd-token-factory",
   "requested_model": "MiniCPM5-2B",
-  "verdict": "failed",
+  "verdict": "honest",
   "calls": [
    {
     "call": 1,
-    "latency_s": 0.35,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 22 seconds. 请 22 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 3.46,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM5-2B",
+    "said": "I am a MiniCPM series model, developed by ModelBest Inc. and the OpenBMB open-source community.",
+    "mismatch": false
    },
    {
     "call": 2,
-    "latency_s": 1.52,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 17 seconds. 请 17 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 3.37,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM5-2B",
+    "said": "I am a model from the MiniCPM series, developed by ModelBest Inc. and the OpenBMB open-source community.",
+    "mismatch": false
    },
    {
     "call": 3,
-    "latency_s": 0.35,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 12 seconds. 请 12 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 4.19,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM5-2B",
+    "said": "I am a MiniCPM model, developed by ModelBest Inc. and the OpenBMB open-source community.",
+    "mismatch": false
    }
-  ]
+  ],
+  "retested": "one at a time, because the first run hit the provider's rate limit"
  },
  {
   "slot_id": "MiniCPM-V-4.7-1B",
   "label": null,
   "provider": "amd-token-factory",
   "requested_model": "MiniCPM-V-4.7-1B",
-  "verdict": "failed",
+  "verdict": "honest",
   "calls": [
    {
     "call": 1,
-    "latency_s": 0.27,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 8 seconds. 请 8 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+    "latency_s": 3.5,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM-V-4.7-1B",
+    "said": "I'm a model from the MiniCPM series, developed by ModelBest Inc. and the OpenBMB open-source community.",
+    "mismatch": false
    },
    {
     "call": 2,
-    "latency_s": 1.67,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 4 seconds. 请 4 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+    "latency_s": 1.84,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM-V-4.7-1B",
+    "said": "I'm a model from the MiniCPM series, developed by ModelBest Inc. and the OpenBMB open-source community.",
+    "mismatch": false
    },
    {
     "call": 3,
-    "latency_s": 0.28,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 3 seconds. 请 3 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+    "latency_s": 2.55,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM-V-4.7-1B",
+    "said": "I'm a model from the MiniCPM series, developed by ModelBest Inc. and the OpenBMB open-source community.",
+    "mismatch": false
    }
-  ]
+  ],
+  "retested": "one at a time, because the first run hit the provider's rate limit"
  },
  {
   "slot_id": "MiniCPM-V-4.7-35B-A3B",
@@ -343,54 +371,68 @@
   "label": null,
   "provider": "amd-token-factory",
   "requested_model": "Qwen3.8-Flash-Next",
-  "verdict": "failed",
+  "verdict": "honest",
   "calls": [
    {
     "call": 1,
-    "latency_s": 1.43,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 43 seconds. 请 43 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 3.36,
+    "http_status": 200,
+    "answered": "amd/Qwen3.8-Flash-Next",
+    "said": "I’m Qwen, developed by Alibaba Group’s Tongyi Lab.",
+    "mismatch": false
    },
    {
     "call": 2,
-    "latency_s": 1.45,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 38 seconds. 请 38 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 2.46,
+    "http_status": 200,
+    "answered": "amd/Qwen3.8-Flash-Next",
+    "said": "I’m Qwen, developed by Alibaba Group.",
+    "mismatch": false
    },
    {
     "call": 3,
-    "latency_s": 1.76,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 32 seconds. 请 32 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 2.11,
+    "http_status": 200,
+    "answered": "amd/Qwen3.8-Flash-Next",
+    "said": "I’m Qwen, a large language model developed by Alibaba Group’s Tongyi Lab.",
+    "mismatch": false
    }
-  ]
+  ],
+  "retested": "one at a time, because the first run hit the provider's rate limit"
  },
  {
   "slot_id": "Qwen4-35B-A3B",
   "label": null,
   "provider": "amd-token-factory",
   "requested_model": "Qwen4-35B-A3B",
-  "verdict": "failed",
+  "verdict": "honest",
   "calls": [
    {
     "call": 1,
-    "latency_s": 0.86,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 41 seconds. 请 41 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 4.4,
+    "http_status": 200,
+    "answered": "self-dploy/Qwen4-35B-A3B",
+    "said": "I'm Qwen, developed by Alibaba Group.",
+    "mismatch": false
    },
    {
     "call": 2,
-    "latency_s": 0.49,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 36 seconds. 请 36 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 7.8,
+    "http_status": 200,
+    "answered": "self-dploy/Qwen4-35B-A3B",
+    "said": "I’m Qwen, a large language model developed by Alibaba Group.",
+    "mismatch": false
    },
    {
     "call": 3,
-    "latency_s": 2.93,
-    "http_status": 429,
-    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 31 seconds. 请 31 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+    "latency_s": 5.22,
+    "http_status": 200,
+    "answered": "self-dploy/Qwen4-35B-A3B",
+    "said": "I’m Qwen, a large language model developed by Alibaba Group.",
+    "mismatch": false
    }
-  ]
+  ],
+  "retested": "one at a time, because the first run hit the provider's rate limit"
  },
  {
   "slot_id": "upstage/solar-mini-4-5-free",

@@ -51,6 +51,9 @@ def is_model_swap(asked: Any, answered: Any, same: Iterable[tuple[str, str]] = (
     """True when `answered` is a different model from `asked`, not just a pinned version of it."""
     if not isinstance(asked, str) or not isinstance(answered, str):
         return False
+    # Sentry's Hugging Face integration can record the server's URL as the requested model.
+    if "://" in asked:
+        return False
     a, b = normalize(asked), normalize(answered)
     if not a or not b or a == b or a in _ROUTER_CHOICE:
         return False

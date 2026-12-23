@@ -99,10 +99,10 @@ footer{background:#00463c;color:#cfe3dc;font-size:15px}footer a{color:#fff}
 </div></section>
 
 <section class="band"><div class="in">
-<h2>Was InferAll an outlier? 86 more free routes</h2>
+<h2>Was InferAll an outlier? 86 free models elsewhere</h2>
 <p id="widesum"></p>
 <div class="scroll"><table class="stack"><thead><tr><th>Provider</th><th>Routes</th><th>Right model</th><th>Different name</th><th>No answer</th><th>Answers</th></tr></thead><tbody id="wide"></tbody></table></div>
-<p class="note">Probed directly on 23 December 2026, three text calls per route (11 models overlap with the router audit above; across both audits that is 101 unique provider/model pairs across 10 providers). The one changed name was NVIDIA NIM's <code>nvidia/nemotron-3.5-super-vl-120b-a12b</code> answering as <code>private/nvidia/nemotron-3.5-super-120b-a12b</code> on 3 of 3 text calls (and a 4th control call). Its <code>/models</code> list has only the <code>-vl-</code> model, and three image probes returned <code>503</code> (content safety screening unavailable), so image handling could not be verified.</p>
+<p class="note">Asked directly on 23 December 2026, three text calls per model. The one changed name is NVIDIA NIM's <code>nemotron-3.5-super-vl-120b-a12b</code> answering as <code>nemotron-3.5-super-120b-a12b</code>. That could be an alias: I couldn't test images, because every image request returned <code>503</code>. Models marked "no answer" were busy, timed out, need credits, or don't do plain chat.</p>
 </div></section>
 
 <section class="band check"><div class="in">
@@ -114,7 +114,7 @@ footer{background:#00463c;color:#cfe3dc;font-size:15px}footer a{color:#fff}
 
 <section class="band"><div class="in">
 <h2>Catch this in your own agent</h2>
-<p>Sentry records both model names but does not compare them (<a href="https://github.com/getsentry/sentry-python/issues/8612">sentry-python#8612</a>). This one-file hook does, on any AI span that carries both names, whichever Python integration made it. Version pins such as <code>claude-haiku-4-5</code> → <code>claude-haiku-4-5-20251001</code> are not flagged.</p>
+<p>Sentry records both model names but does not compare them (<a href="https://github.com/getsentry/sentry-python/issues/8612">sentry-python#8612</a>). This one-file hook does, on any AI span that carries both names. Version pins such as <code>claude-haiku-4-5</code> → <code>claude-haiku-4-5-20251001</code> are not flagged.</p>
 <pre id="code">import sentry_sdk
 from sentry_model_swap import model_swap_guard
 
@@ -125,6 +125,13 @@ sentry_sdk.init(
 )</pre>
 <div class="row"><button id="copy" type="button">Copy</button><a href="https://github.com/Square-4/sentry-waterfall-agent/blob/main/sentry_model_swap.py">Get sentry_model_swap.py</a></div>
 <p>Then add a Sentry metric monitor on spans matching <code>has:model_swap.detail</code>, above 0 per hour.</p>
+</div></section>
+
+<section class="band check"><div class="in">
+<h2>Where Sentry can't see the swap</h2>
+<p>I ran nine AI libraries against a local server that always answers as a different model, then read what <code>sentry-sdk</code> <span id="sdkv"></span> recorded. Most get it right. When streaming, two show the model you asked for as if it had answered.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Library</th><th>Normal call</th><th>Streaming call</th></tr></thead><tbody id="libs"></tbody></table></div>
+<p class="note">The OpenAI Agents row also happened with a real provider: the answer said "My name is Nemotron 3 Ultra" and Sentry recorded Kimi K3.1 Pro. LiteLLM's own stream already carries the requested name, so Sentry can't know better. Repeat it with <a href="https://github.com/Square-4/sentry-waterfall-agent/blob/main/check_integrations.py">check_integrations.py</a>, no API keys needed.</p>
 </div></section>
 </main>
 
@@ -144,7 +151,7 @@ const PIN=/-(\d{4}-\d{2}-\d{2}|\d{8}|\d{6}|\d{3,4}|v\d+)(?:-preview|-v\d+)?$/;
 const split=n=>{const p=n.match(PIN);return p?[n.slice(0,p.index),p[1].replaceAll("-","")]:[n,""]};
 function compare(asked,answered){
   const a=normalize(asked),b=normalize(answered);
-  if(!a||!b)return"missing";
+  if(!a||!b||asked.includes("://"))return"missing";
   if(a===b)return"same";
   if(["auto","free","default"].includes(a))return"any";
   if(/-latest/i.test(asked)&&b.startsWith(a+"-")&&/^[a-z]?\d/.test(b.slice(a.length+1)))return"pin";
@@ -201,6 +208,12 @@ D.wide.forEach(r=>{const x=wp[r.p]||(wp[r.p]={n:0,h:0,s:0,f:0,a:0});x.n++;if(r.v
 const wCalls=D.wide.flatMap(r=>r.c),wAns=wCalls.filter(c=>c.a).length,wHon=D.wide.filter(r=>r.v==="honest").length,wSw=D.wide.filter(r=>r.v==="swapped").length,wFail=D.wide.filter(r=>r.v==="failed").length;
 $("widesum").textContent=`To check if swapping is common elsewhere, I probed ${D.wide.length} free routes across ${Object.keys(wp).length} other providers (${wCalls.length} calls, ${wAns} answers). ${wHon} routes returned the right model, ${wFail} gave no answer, and only ${wSw} changed its name. InferAll was the outlier.`;
 $("wide").innerHTML=Object.keys(wp).sort().map(p=>{const x=wp[p];return`<tr><td data-l="Provider">${esc(p)}</td><td data-l="Routes">${x.n}</td><td data-l="Right model" class="good">${x.h}</td><td data-l="Different name" class="${x.s?"bad":"none"}">${x.s}</td><td data-l="No answer" class="none">${x.f}</td><td data-l="Answers">${x.a}</td></tr>`}).join("");
+
+const LIB={"openai":"OpenAI","openai-agents":"OpenAI Agents SDK","anthropic":"Anthropic","google-genai":"Google GenAI","langchain":"LangChain","litellm":"LiteLLM","huggingface_hub":"Hugging Face","pydantic-ai-slim":"Pydantic AI","mistralai":"Mistral"};
+const SAY={"real model":["good","✓ Real model"],"answering model missing":["none","– Answering model missing"],"no span":["none","– No span"]};
+$("sdkv").textContent=D.libs.sentry_sdk;
+const cell=(r,l)=>{const [c,t]=SAY[r.result]||["bad","✕ Shows the requested model"];return `<td data-l="${l}" class="${c}">${t}</td>`};
+$("libs").innerHTML=Object.keys(LIB).map(k=>{const x=D.libs.rows.filter(r=>r.library===k);return `<tr><td data-l="Library">${LIB[k]}</td>${cell(x.find(r=>!r.stream),"Normal")}${cell(x.find(r=>r.stream),"Streaming")}</tr>`}).join("");
 
 const med=k=>{const a=D.runs.filter(r=>r.k===k).map(r=>r.t).sort((x,y)=>x-y);return Math.round(a[a.length>>1])};
 $("runhead").textContent=`From ${med("buggy")} seconds to ${med("fixed")} in a typical run`;

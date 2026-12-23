@@ -1,0 +1,5 @@
+[
+ {"when": "2026-12-23", "provider": "inferall (default auto routing)", "stream": false, "sentry_sdk": "3.1.0", "requested": "moonshotai/kimi-k3.1-pro", "on_the_wire": "nvidia/nemotron-3-ultra-550b-a55b", "sentry_recorded": "nvidia/nemotron-3-ultra-550b-a55b", "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers."},
+ {"when": "2026-12-23", "provider": "inferall (default auto routing)", "stream": true, "sentry_sdk": "3.1.0", "requested": "moonshotai/kimi-k3.1-pro", "on_the_wire": "nvidia/nemotron-3-ultra-550b-a55b", "sentry_recorded": "moonshotai/kimi-k3.1-pro", "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers."},
+ {"when": "2026-12-23", "provider": "inferall (default auto routing)", "stream": true, "sentry_sdk": "master 0ca7e14 plus patches/sentry-openai-agents-streaming.diff", "requested": "moonshotai/kimi-k3.1-pro", "on_the_wire": "nvidia/nemotron-3-ultra-550b-a55b", "sentry_recorded": "nvidia/nemotron-3-ultra-550b-a55b", "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers."}
+]
