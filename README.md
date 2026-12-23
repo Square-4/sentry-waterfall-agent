@@ -102,9 +102,13 @@ Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls,
 
 The five swapped models were then requested from InferAll directly, with its default routing and with `X-Inferall-Routing: exact` (`results/route_audit_inferall_auto1.json`, `results/route_audit_inferall_exact1.json`). Default: 5 of 5 answered as Nemotron. Exact: GLM-5.3 returned `410` (end of life 2026-10-28), Mistral Large 4 returned `410` (end of life 2026-12-15), Kimi K3.1 Pro and MiniMax M3.1 Flash gave no answer within 60 s (3 of 3 each). GLM-5.3 Flash gave no answer within 45 s (3 of 3) in a retest the next morning (`results/route_audit_inferall_exact2.json`), because the first try hit the account's daily free limit. That limit also cut short some GLM-5.3 and Mistral calls.
 
+### Is swapping common? (8 more free providers)
+
+To test whether InferAll was just doing what every free provider does, I ran the same 3-call check directly against 86 free routes on 8 other providers on 23 Dec 2026 (`results/route_audit_wide.json`): 258 calls, 118 answers. 54 routes returned the requested model (including dated pins and `-latest` choices), 31 gave no answer, and only 1 changed its name: NVIDIA NIM's `nvidia/nemotron-3.5-super-vl-120b-a12b` answered as `private/nvidia/nemotron-3.5-super-120b-a12b` on 3 of 3 calls (text-only probe, not tested with an image, so it could be an internal alias or a non-VL deployment). 11 of those routes overlapped the router audit above; combined across both audits that is 101 unique provider/model pairs across 10 providers (131 route checks, 393 calls, 163 answers).
+
 ## Catch swaps in your own agent
 
-`sentry_model_swap.py` is one file with no dependencies. Sentry records `gen_ai.request.model` and `gen_ai.response.model` but does not compare them; this hook does, on any span that has both:
+`sentry_model_swap.py` is one file with no dependencies. Sentry records `gen_ai.request.model` and `gen_ai.response.model` but does not compare them ([filed as getsentry/sentry-python#8612](https://github.com/getsentry/sentry-python/issues/8612)); this hook does, on any span that has both:
 
 ```python
 import sentry_sdk

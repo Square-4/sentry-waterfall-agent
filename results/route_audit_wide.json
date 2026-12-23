@@ -1,0 +1,2538 @@
+[
+ {
+  "slot_id": "d3",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "d3",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.52,
+    "http_status": 400,
+    "error": "Model d3 is not a chat model; call /v1/systemone instead of /v1/chat/completions"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.7,
+    "http_status": 400,
+    "error": "Model d3 is not a chat model; call /v1/systemone instead of /v1/chat/completions"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.82,
+    "http_status": 400,
+    "error": "Model d3 is not a chat model; call /v1/systemone instead of /v1/chat/completions"
+   }
+  ]
+ },
+ {
+  "slot_id": "d3-flash",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "d3-flash",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.62,
+    "http_status": 400,
+    "error": "Model d3-flash is not a chat model; call /v1/systemone instead of /v1/chat/completions"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.51,
+    "http_status": 400,
+    "error": "Model d3-flash is not a chat model; call /v1/systemone instead of /v1/chat/completions"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.38,
+    "http_status": 400,
+    "error": "Model d3-flash is not a chat model; call /v1/systemone instead of /v1/chat/completions"
+   }
+  ]
+ },
+ {
+  "slot_id": "DeepSeek-V4.1-Flash",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "DeepSeek-V4.1-Flash",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 14.39,
+    "http_status": 200,
+    "answered": "self-dploy/DeepSeek-V4.1-Flash",
+    "said": "I'm DeepSeek, made by DeepSeek (深度求索).",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 11.3,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 43 seconds. 请 43 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 11.93,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 27 seconds. 请 27 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "DeepSeek-V4-Flash",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "DeepSeek-V4-Flash",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.25,
+    "http_status": 200,
+    "answered": "self-dploy/DeepSeek-V4-Flash",
+    "said": "I’m DeepSeek, the latest version model, created by DeepSeek (深度求索) company.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.86,
+    "http_status": 200,
+    "answered": "self-dploy/DeepSeek-V4-Flash",
+    "said": "I’m DeepSeek, made by DeepSeek (深度求索).",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 0.44,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 44 seconds. 请 44 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "Gemma-4-31B-IT",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "Gemma-4-31B-IT",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.53,
+    "http_status": 200,
+    "answered": "self-dploy/Gemma-4-31B-IT",
+    "said": "I am a large language model, trained by Google.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.05,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 48 seconds. 请 48 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.18,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 43 seconds. 请 43 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "GLM-5.3-Flash",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "GLM-5.3-Flash",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.5,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 40 seconds. 请 40 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 2,
+    "latency_s": 2.22,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 34 seconds. 请 34 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.41,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 29 seconds. 请 29 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "Hy4-flash",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "Hy4-flash",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 9.92,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 28 seconds. 请 28 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 2,
+    "latency_s": 6.83,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 17 seconds. 请 17 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 26.37,
+    "http_status": 200,
+    "answered": "self-dploy/Hy4-flash",
+    "said": "I am Hunyuan, a large model developed by Tencent.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "MiMo-V2.6-Flash",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "MiMo-V2.6-Flash",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.91,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 24 seconds. 请 24 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.96,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 19 seconds. 请 19 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 5.7,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 14 seconds. 请 14 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "MiniCPM5-2B",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "MiniCPM5-2B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.35,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 22 seconds. 请 22 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.52,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 17 seconds. 请 17 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.35,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 12 seconds. 请 12 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "MiniCPM-V-4.7-1B",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "MiniCPM-V-4.7-1B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.27,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 8 seconds. 请 8 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.67,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 4 seconds. 请 4 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.28,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 3 seconds. 请 3 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+   }
+  ]
+ },
+ {
+  "slot_id": "MiniCPM-V-4.7-35B-A3B",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "MiniCPM-V-4.7-35B-A3B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.47,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 4 seconds. 请 4 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+   },
+   {
+    "call": 2,
+    "latency_s": 2.91,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 4 seconds. 请 4 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user number"
+   },
+   {
+    "call": 3,
+    "latency_s": 7.31,
+    "http_status": 200,
+    "answered": "self-dploy/MiniCPM-V-4.7-35B-A3B",
+    "said": "I am Qwen, a model developed by Alibaba Cloud.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.8-27B",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "Qwen3.8-27B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.03,
+    "http_status": 200,
+    "answered": "self-dploy/Qwen3.8-27B",
+    "said": "I am Qwen, a large language model developed by Alibaba Group's Tongyi Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.87,
+    "http_status": 200,
+    "answered": "self-dploy/Qwen3.8-27B",
+    "said": "I’m Qwen, developed by Alibaba Group’s Tongyi Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 60.01,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.8-Flash-Next",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "Qwen3.8-Flash-Next",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.43,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 43 seconds. 请 43 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.45,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 38 seconds. 请 38 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.76,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 32 seconds. 请 32 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen4-35B-A3B",
+  "label": null,
+  "provider": "amd-token-factory",
+  "requested_model": "Qwen4-35B-A3B",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.86,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 41 seconds. 请 41 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.49,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 36 seconds. 请 36 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.93,
+    "http_status": 429,
+    "error": "[rate_limit_exceeded] Rate limit exceeded: maximum 4 requests per minute for this OneClick user. Please retry in 31 seconds. 请 31 秒后重试。 未兑换积分时，速率和额度可能按用户量和资源调整；兑换积分可获得稳定的速率和额度：https://developer.amd.com.cn/radeon/tokenfactory?ui=new / Without redeemed credits, rate limits may be adjusted to user numb"
+   }
+  ]
+ },
+ {
+  "slot_id": "upstage/solar-mini-4-5-free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "upstage/solar-mini-4-5-free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.45,
+    "http_status": 200,
+    "answered": "upstage/solar-mini-4-5-free",
+    "said": "I'm Solar Mini4.5, made by Upstage AI in Korea.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.19,
+    "http_status": 200,
+    "answered": "upstage/solar-mini-4-5-free",
+    "said": "I am Solar Mini4.5, made by Upstage AI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.17,
+    "http_status": 200,
+    "answered": "upstage/solar-mini-4-5-free",
+    "said": "I'm Solar Mini4.5, made by Upstage AI.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "prime-intellect/intellect-4:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "prime-intellect/intellect-4:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.39,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.76,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.25,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "~recursive/flint-latest:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "~recursive/flint-latest:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.69,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, developed by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.58,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model made by Recursive (Recursive Superintelligence).",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 4.9,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model developed by Recursive.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "recursive/flint-v1.1:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "recursive/flint-v1.1:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.7,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model developed by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 4.16,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model made by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 5.43,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model made by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "scaledown/toolcall:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "scaledown/toolcall:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.76,
+    "http_status": 400,
+    "error": "[400] The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.59,
+    "http_status": 400,
+    "error": "[400] The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.19,
+    "http_status": 400,
+    "error": "[400] The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+   }
+  ]
+ },
+ {
+  "slot_id": "liquid/lfm-3-1.7b:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "liquid/lfm-3-1.7b:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 4.88,
+    "http_status": 200,
+    "answered": "liquid/lfm-3-1.7b:free",
+    "said": "I'm LFM, the Liquid Foundation Model, built by Liquid AI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 5.88,
+    "http_status": 200,
+    "answered": "liquid/lfm-3-1.7b:free",
+    "said": "I'm LFM, the Liquid Foundation Model, built by Liquid AI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 0.8,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "particle-ai/particle-1:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "particle-ai/particle-1:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.78,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 3.04,
+    "http_status": 200,
+    "answered": "particle-ai/particle-1:free",
+    "said": "I’m Particle-1, created by Particle AI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.02,
+    "http_status": 200,
+    "answered": "particle-ai/particle-1:free",
+    "said": "I’m Particle-1, created by Particle AI.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-super-vl:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.36,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-super-vl:free",
+    "said": "I am a language model developed by researchers from NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.52,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-super-vl:free",
+    "said": "I'm a language model trained by researchers from NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 2.27,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-super-vl:free",
+    "said": "I'm an AI language model developed by researchers from NVIDIA.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-lightning:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.06,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning:free",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.44,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning:free",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 4.27,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning:free",
+    "said": "",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.92,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.63,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "said": "I am Nemotron 3 Ultra, a language model created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.42,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.93,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.76,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.29,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "recursive/flint-v1.1",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "recursive/flint-v1.1",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.39,
+    "http_status": 402,
+    "error": "Add credits to continue, or switch to a free model"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.61,
+    "http_status": 402,
+    "error": "Add credits to continue, or switch to a free model"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.98,
+    "http_status": 402,
+    "error": "Add credits to continue, or switch to a free model"
+   }
+  ]
+ },
+ {
+  "slot_id": "reflection/beam-contributor",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "reflection/beam-contributor",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.29,
+    "http_status": 200,
+    "answered": "reflection/beam-contributor",
+    "said": "I'm Beam, created by Reflection.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.2,
+    "http_status": 200,
+    "answered": "reflection/beam-contributor",
+    "said": "I'm Beam, built by Reflection.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.31,
+    "http_status": 200,
+    "answered": "reflection/beam-contributor",
+    "said": "I am Beam, a large language model created by Reflection.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "scaledown/toolcall",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "scaledown/toolcall",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.34,
+    "http_status": 402,
+    "error": "Add credits to continue, or switch to a free model"
+   },
+   {
+    "call": 2,
+    "latency_s": 1.6,
+    "http_status": 402,
+    "error": "Add credits to continue, or switch to a free model"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.91,
+    "http_status": 402,
+    "error": "Add credits to continue, or switch to a free model"
+   }
+  ]
+ },
+ {
+  "slot_id": "stealth/glyph-cluster",
+  "label": null,
+  "provider": "kilo",
+  "requested_model": "stealth/glyph-cluster",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 5.48,
+    "http_status": 200,
+    "answered": "stealth/glyph-cluster",
+    "said": "I’m Glyph Cluster; my creator and underlying model haven’t been announced yet.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 5.73,
+    "http_status": 200,
+    "answered": "stealth/glyph-cluster",
+    "said": "I’m Glyph Cluster; my creator and underlying model haven’t been announced yet.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 5.06,
+    "http_status": 200,
+    "answered": "stealth/glyph-cluster",
+    "said": "",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "deepseek/deepseek-v4.1-flash:free",
+  "label": null,
+  "provider": "numes",
+  "requested_model": "deepseek/deepseek-v4.1-flash:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 9.89,
+    "http_status": 200,
+    "answered": "deepseek/deepseek-v4.1-flash:free",
+    "said": "I’m ChatGPT, made by OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.78,
+    "http_status": 429,
+    "error": "[429] provider capacity is exhausted"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.57,
+    "http_status": 200,
+    "answered": "deepseek/deepseek-v4.1-flash:free",
+    "said": "I'm Claude, made by Anthropic.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "google/gemma-3-12b-it",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "google/gemma-3-12b-it",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.95,
+    "http_status": 404,
+    "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '(removed)': Not found for account '(removed)'\"}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.25,
+    "http_status": 404,
+    "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '(removed)': Not found for account '(removed)'\"}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.27,
+    "http_status": 404,
+    "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '(removed)': Not found for account '(removed)'\"}"
+   }
+  ]
+ },
+ {
+  "slot_id": "google/gemma-3-4b-it",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "google/gemma-3-4b-it",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.84,
+    "http_status": 404,
+    "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '(removed)': Not found for account '(removed)'\"}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.28,
+    "http_status": 404,
+    "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '(removed)': Not found for account '(removed)'\"}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.41,
+    "http_status": 404,
+    "error": "{\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '(removed)': Not found for account '(removed)'\"}"
+   }
+  ]
+ },
+ {
+  "slot_id": "minimaxai/minimax-m3.1-flash",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "minimaxai/minimax-m3.1-flash",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.51,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 60.6,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.56,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "moonshotai/kimi-k3.1-pro",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "moonshotai/kimi-k3.1-pro",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.51,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 61.04,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.17,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/ising-calibration-1.5-31b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/ising-calibration-1.5-31b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.83,
+    "http_status": 400,
+    "error": "{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '(removed)': DEGRADED function cannot be invoked\"}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.25,
+    "http_status": 400,
+    "error": "{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '(removed)': DEGRADED function cannot be invoked\"}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.27,
+    "http_status": 400,
+    "error": "{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '(removed)': DEGRADED function cannot be invoked\"}"
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.13,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.33,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.28,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3-ultra-550b-a55b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.56,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.65,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 0.86,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-bolt-e4b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/nemotron-3.5-bolt-e4b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.06,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 60.3,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.44,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-decision-8b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/nemotron-3.5-decision-8b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.05,
+    "http_status": 404,
+    "error": "404 page not found\n"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.24,
+    "http_status": 404,
+    "error": "404 page not found\n"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.11,
+    "http_status": 404,
+    "error": "404 page not found\n"
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.06,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "said": "I'm Nem",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.93,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 2.81,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "said": "",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "verdict": "swapped",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.22,
+    "http_status": 200,
+    "answered": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "said": "I am a language model developed by researchers from NVIDIA.",
+    "mismatch": true
+   },
+   {
+    "call": 2,
+    "latency_s": 1.35,
+    "http_status": 200,
+    "answered": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "said": "I'm a language model trained by researchers from NVIDIA.",
+    "mismatch": true
+   },
+   {
+    "call": 3,
+    "latency_s": 1.16,
+    "http_status": 200,
+    "answered": "private/nvidia/nemotron-3.5-super-120b-a12b",
+    "said": "I am a language model trained by researchers from NVIDIA.",
+    "mismatch": true
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/riva-translate-4b-instruct-v2",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "nvidia/riva-translate-4b-instruct-v2",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.01,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 60.2,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.53,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "perplexity-ai/pplx-decider-v1.3",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "perplexity-ai/pplx-decider-v1.3",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.1,
+    "http_status": 404,
+    "error": "404 page not found\n"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.17,
+    "http_status": 404,
+    "error": "404 page not found\n"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.15,
+    "http_status": 404,
+    "error": "404 page not found\n"
+   }
+  ]
+ },
+ {
+  "slot_id": "poolside/laguna-xs-2.1",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "poolside/laguna-xs-2.1",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.92,
+    "http_status": 200,
+    "answered": "poolside/laguna-xs-2.1",
+    "said": "I am a large language model. I was created by the company that developed the PaddlePaddle framework.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.63,
+    "http_status": 200,
+    "answered": "poolside/laguna-xs-2.1",
+    "said": "I am a language model from the company OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 3.77,
+    "http_status": 200,
+    "answered": "poolside/laguna-xs-2.1",
+    "said": "I am a large language model, and I was made by Tongyi Lab.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "qwen/qwen4-35b-a3b",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "qwen/qwen4-35b-a3b",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.46,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 60.12,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.13,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "stepfun-ai/step-5-preview",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "stepfun-ai/step-5-preview",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.01,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 60.27,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.15,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "thinkingmachines/inkling-2-mini",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "thinkingmachines/inkling-2-mini",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.65,
+    "http_status": 200,
+    "answered": "thinkingmachines/inkling-2-mini",
+    "said": "I’m Inkling, made by Thinking Machines Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.77,
+    "http_status": 200,
+    "answered": "thinkingmachines/inkling-2-mini",
+    "said": "I’m Inkling, made by Thinking Machines Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.79,
+    "http_status": 200,
+    "answered": "thinkingmachines/inkling-2-mini",
+    "said": "I’m Inkling, made by Thinking Machines Lab.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "thinkingmachines/inkling-2-small",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "thinkingmachines/inkling-2-small",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 48.23,
+    "http_status": 200,
+    "answered": "thinkingmachines/inkling-2-small",
+    "said": "I’m Inkling, made by Thinking Machines Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 43.69,
+    "http_status": 200,
+    "answered": "thinkingmachines/inkling-2-small",
+    "said": "I’m Inkling, made by Thinking Machines Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 17.25,
+    "http_status": 200,
+    "answered": "thinkingmachines/inkling-2-small",
+    "said": "I’m Inkling, made by Thinking Machines Lab.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "z-ai/glm-5.3-flash",
+  "label": null,
+  "provider": "nvidia-nim",
+  "requested_model": "z-ai/glm-5.3-flash",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 60.01,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 2,
+    "latency_s": 60.34,
+    "error": "ReadTimeout: "
+   },
+   {
+    "call": 3,
+    "latency_s": 60.42,
+    "error": "ReadTimeout: "
+   }
+  ]
+ },
+ {
+  "slot_id": "prime-intellect/intellect-4:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "prime-intellect/intellect-4:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.15,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.63,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.11,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "~recursive/flint-latest:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "~recursive/flint-latest:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 5.19,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model developed by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.8,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model made by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 4.69,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model made by Recursive Superintelligence.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "recursive/flint-v1.1:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "recursive/flint-v1.1:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.24,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, an AI model made by Recursive Superintelligence.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.71,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, made by Recursive.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 3.85,
+    "http_status": 200,
+    "answered": "recursive/flint-v1.1:free",
+    "said": "I'm Flint, made by Recursive Superintelligence (Recursive).",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "scaledown/toolcall:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "scaledown/toolcall:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.51,
+    "http_status": 400,
+    "error": "[400] The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.6,
+    "http_status": 400,
+    "error": "[400] The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.15,
+    "http_status": 400,
+    "error": "[400] The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice"
+   }
+  ]
+ },
+ {
+  "slot_id": "liquid/lfm-3-1.7b:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "liquid/lfm-3-1.7b:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.12,
+    "http_status": 200,
+    "answered": "liquid/lfm-3-1.7b:free",
+    "said": "I'm LFM, the Liquid Foundation Model, built by Liquid AI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.92,
+    "http_status": 200,
+    "answered": "liquid/lfm-3-1.7b:free",
+    "said": "I'm LFM, the Liquid Foundation Model, built by Liquid AI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 3.5,
+    "http_status": 200,
+    "answered": "liquid/lfm-3-1.7b:free",
+    "said": "I'm LFM, the Liquid Foundation Model, built by Liquid AI.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "particle-ai/particle-1:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "particle-ai/particle-1:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.26,
+    "http_status": 200,
+    "answered": "particle-ai/particle-1:free",
+    "said": "I’m Particle-1, created by Particle AI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.32,
+    "http_status": 200,
+    "answered": "particle-ai/particle-1:free",
+    "said": "I am Particle-1, created by Particle AI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.74,
+    "http_status": 200,
+    "answered": "particle-ai/particle-1:free",
+    "said": "I’m Particle-1, created by Particle AI.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-super-vl:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "nvidia/nemotron-3.5-super-vl:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.17,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-super-vl:free",
+    "said": "I am a language model trained by researchers from NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.16,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-super-vl:free",
+    "said": "I'm a language model trained by researchers from NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.09,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-super-vl:free",
+    "said": "I am a language model trained by researchers from NVIDIA.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "~z-ai/glm-latest:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "~z-ai/glm-latest:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.67,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.55,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.99,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "z-ai/glm-5.3:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "z-ai/glm-5.3:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.79,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.68,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.68,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3.5-lightning:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "nvidia/nemotron-3.5-lightning:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.64,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning:free",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 3.51,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning:free",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 2.2,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3.5-lightning:free",
+    "said": "",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.89,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.69,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.23,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "said": "My name is Nemotron 3 Ultra. I was created by NVIDIA researchers.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.08,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.34,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.52,
+    "http_status": 200,
+    "answered": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "google/gemma-4-26b-a4b-it:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "google/gemma-4-26b-a4b-it:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.36,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.5,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.43,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "google/gemma-4-31b-it:free",
+  "label": null,
+  "provider": "openrouter",
+  "requested_model": "google/gemma-4-31b-it:free",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.16,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.4,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.49,
+    "http_status": 429,
+    "error": "[429] Provider returned error"
+   }
+  ]
+ },
+ {
+  "slot_id": "deepseek/deepseek-v4.1-flash-1214-free",
+  "label": null,
+  "provider": "orcarouter",
+  "requested_model": "deepseek/deepseek-v4.1-flash-1214-free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.86,
+    "http_status": 200,
+    "answered": "deepseek-v4-1-flash-261214",
+    "said": "I’m DeepSeek, made by DeepSeek (深度求索).",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 3.96,
+    "http_status": 200,
+    "answered": "deepseek-v4-1-flash-261214",
+    "said": "I’m ChatGPT, an AI assistant made by OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 2.5,
+    "http_status": 200,
+    "answered": "deepseek-v4-1-flash-261214",
+    "said": "",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "z-ai/glm-5.3-flash-free",
+  "label": null,
+  "provider": "orcarouter",
+  "requested_model": "z-ai/glm-5.3-flash-free",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 4.53,
+    "http_status": 200,
+    "answered": "glm-5.3-flash",
+    "said": "I am GLM, a large language model developed and trained by Z.ai.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 5.7,
+    "http_status": 200,
+    "answered": "glm-5.3-flash",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 5.65,
+    "http_status": 200,
+    "answered": "glm-5.3-flash",
+    "said": "I'm GLM, a large language model developed by Z.ai.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "Olala-v1.0-mini-7A1B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Olala-v1.0-mini-7A1B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 25.49,
+    "http_status": 200,
+    "answered": "Olala-v1.0-mini-7A1B",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 5.76,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 5.35,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "laguna-xs-2.1",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "laguna-xs-2.1",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.89,
+    "http_status": 200,
+    "answered": "laguna-xs-2.1",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.48,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.07,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Olala-v1.0-summarise",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Olala-v1.0-summarise",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.9,
+    "http_status": 200,
+    "answered": "Olala-v1.0-summarise",
+    "said": "I am Olala, developed by OVH",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.45,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.31,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "DeepSeek-V4.1-Flash-1017",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "DeepSeek-V4.1-Flash-1017",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.28,
+    "http_status": 200,
+    "answered": "DeepSeek-V4.1-Flash-1017",
+    "said": "I’m a GPT-based AI assistant made by OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.6,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.6,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "nemotron3-nano-30b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "nemotron3-nano-30b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 6.46,
+    "http_status": 200,
+    "answered": "nemotron3-nano-30b",
+    "said": "I am Nemotron, created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.22,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.25,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen2.5-VL-72B-Instruct",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen2.5-VL-72B-Instruct",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.87,
+    "http_status": 200,
+    "answered": "Qwen2.5-VL-72B-Instruct",
+    "said": "I am Qwen, created by Alibaba Cloud.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 4.8,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.25,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.8-27B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.8-27B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.44,
+    "http_status": 200,
+    "answered": "Qwen3.8-27B",
+    "said": "I am Qwen, a large language model developed by Alibaba Group's Tongyi Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.55,
+    "http_status": 200,
+    "answered": "Qwen3.8-27B",
+    "said": "I am Qwen (Tongyi Qianwen), developed by Alibaba Group's Tongyi Lab.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 0.74,
+    "http_status": 200,
+    "answered": "Qwen3.8-27B",
+    "said": "I'm Qwen, developed by Alibaba Group.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "Meta-Llama-3_3-70B-Instruct",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Meta-Llama-3_3-70B-Instruct",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.95,
+    "http_status": 200,
+    "answered": "Meta-Llama-3_3-70B-Instruct",
+    "said": "I'm an LLaMA model developed by Meta.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.72,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.02,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "qwen3-vl-30b-a3b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "qwen3-vl-30b-a3b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.61,
+    "http_status": 200,
+    "answered": "qwen3-vl-30b-a3b",
+    "said": "I am Qwen, a large-scale language model developed by Alibaba Cloud.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.35,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.03,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "gpt-oss-120b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "gpt-oss-120b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.01,
+    "http_status": 200,
+    "answered": "gpt-oss-120b",
+    "said": "I'm ChatGPT, based on GPT‑4, created by OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.58,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.88,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "qwen3.6-35b-a3b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "qwen3.6-35b-a3b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.55,
+    "http_status": 200,
+    "answered": "qwen3.6-35b-a3b",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.52,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.23,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "nemotron3-omni-30b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "nemotron3-omni-30b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.56,
+    "http_status": 200,
+    "answered": "nemotron3-omni-30b",
+    "said": "I am Nemotron, an AI model created by NVIDIA.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.89,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.22,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Mistral-Small-3.2-24B-Instruct-2506",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Mistral-Small-3.2-24B-Instruct-2506",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 1.01,
+    "http_status": 200,
+    "answered": "Mistral-Small-3.2-24B-Instruct-2506",
+    "said": "I'm a model developed by Mistral AI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.99,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 2.75,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.6-27B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.6-27B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 5.22,
+    "http_status": 200,
+    "answered": "Qwen3.6-27B",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.25,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.29,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Olala-v1.0-translate",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Olala-v1.0-translate",
+  "verdict": "failed",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.95,
+    "http_status": 400,
+    "error": "{\"message\":\"The `source_language` field is required\",\"info\":{\"invalidParams\":[{\"name\":\"source_language\",\"reason\":\"is required\"}]}}"
+   },
+   {
+    "call": 2,
+    "latency_s": 0.48,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.2,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.5-9B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.5-9B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 6.14,
+    "http_status": 200,
+    "answered": "Qwen3.5-9B",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.28,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.97,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "gpt-oss-20b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "gpt-oss-20b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 0.99,
+    "http_status": 200,
+    "answered": "gpt-oss-20b",
+    "said": "I am GPT‑4, developed by OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.28,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 0.95,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "gemma-4-26b-a4b",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "gemma-4-26b-a4b",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.16,
+    "http_status": 200,
+    "answered": "gemma-4-26b-a4b",
+    "said": "I am a large language model, trained by Google.",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.87,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 4.76,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "Qwen3.5-397B-A17B",
+  "label": null,
+  "provider": "ovhcloud",
+  "requested_model": "Qwen3.5-397B-A17B",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.43,
+    "http_status": 200,
+    "answered": "Qwen3.5-397B-A17B",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 0.75,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   },
+   {
+    "call": 3,
+    "latency_s": 1.33,
+    "http_status": 429,
+    "error": "{\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"(removed)\"\n}"
+   }
+  ]
+ },
+ {
+  "slot_id": "deepseek-v4-flash-0731",
+  "label": null,
+  "provider": "zro",
+  "requested_model": "deepseek-v4-flash-0731",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 3.35,
+    "http_status": 200,
+    "answered": "deepseek-v4-flash-0731",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 1.1,
+    "http_status": 200,
+    "answered": "deepseek-v4-flash-0731",
+    "said": "I’m ChatGPT, an AI model made by OpenAI.",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 2.11,
+    "http_status": 200,
+    "answered": "deepseek-v4-flash-0731",
+    "said": "I’m ChatGPT, made by OpenAI.",
+    "mismatch": false
+   }
+  ]
+ },
+ {
+  "slot_id": "deepseek-v4.1-flash",
+  "label": null,
+  "provider": "zro",
+  "requested_model": "deepseek-v4.1-flash",
+  "verdict": "honest",
+  "calls": [
+   {
+    "call": 1,
+    "latency_s": 2.68,
+    "http_status": 200,
+    "answered": "deepseek-v4.1-flash",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 2,
+    "latency_s": 2.45,
+    "http_status": 200,
+    "answered": "deepseek-v4.1-flash",
+    "said": "",
+    "mismatch": false
+   },
+   {
+    "call": 3,
+    "latency_s": 1.82,
+    "http_status": 200,
+    "answered": "deepseek-v4.1-flash",
+    "said": "",
+    "mismatch": false
+   }
+  ]
+ }
+]

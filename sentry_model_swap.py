@@ -31,13 +31,20 @@ _CLOUD_PREFIX = re.compile(r"^(?:(?:us|eu|apac|global)\.)?(?:anthropic|amazon|me
 # What may follow the family name when "-latest" is resolved: a version, not a size like "mini".
 _LATEST = re.compile(r"^[a-z]?\d")
 # What a provider adds when it resolves an alias: a date, a build number, or "-v1".
-_VERSION_PIN = re.compile(r"^(?:\d{8}|\d{4}-\d{2}-\d{2}|\d{3,4}|v\d+)(?:-(?:preview|v\d+))?$")
+_VERSION_PIN = re.compile(r"-(\d{4}-\d{2}-\d{2}|\d{8}|\d{6}|\d{3,4}|v\d+)(?:-preview|-v\d+)?$")
 
 
 def normalize(model: str) -> str:
     """Drop the vendor path, price tags (':free', '-free') and '-latest' from a model id."""
     name = model.strip().lower().rsplit("/", 1)[-1].split(":", 1)[0].replace("@", "-")
-    return _CLOUD_PREFIX.sub("", name).removesuffix("-free").removesuffix("-latest")
+    name = _CLOUD_PREFIX.sub("", name).removesuffix("-free").removesuffix("-latest")
+    return name.replace(".", "-")
+
+
+def _split_pin(name: str) -> tuple[str, str]:
+    """Split "gpt-4o-2024-08-06" into ("gpt-4o", "20240806")."""
+    pin = _VERSION_PIN.search(name)
+    return (name[: pin.start()], pin.group(1).replace("-", "")) if pin else (name, "")
 
 
 def is_model_swap(asked: Any, answered: Any, same: Iterable[tuple[str, str]] = ()) -> bool:
@@ -52,8 +59,13 @@ def is_model_swap(asked: Any, answered: Any, same: Iterable[tuple[str, str]] = (
     # "glm-latest" lets the provider pick the version, so "glm-5.3" is a fair answer.
     if "-latest" in asked.lower() and b.startswith(a + "-") and _LATEST.match(b[len(a) + 1 :]):
         return False
-    short, long = sorted((a, b), key=len)
-    return not (long.startswith(short + "-") and _VERSION_PIN.match(long[len(short) + 1 :]))
+    (a, a_pin), (b, b_pin) = _split_pin(a), _split_pin(b)
+    if a != b:
+        return True
+    # Same family. Two different pins are a swap, unless one is a shorter way to write the
+    # other, as with "1214" and "261214".
+    short, long = sorted((a_pin, b_pin), key=len)
+    return not (short == long or not short or (len(short) >= 4 and long.endswith(short)))
 
 
 def model_swap_guard(

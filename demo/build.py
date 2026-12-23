@@ -24,6 +24,7 @@ PROVIDERS = {
     "orcarouter": "OrcaRouter",
     "amd-token-factory": "AMD Token Factory",
     "ovhcloud-anon": "OVHcloud",
+    "ovhcloud": "OVHcloud",
     "zro": "Zro",
     "openrouter": "OpenRouter",
     "kilo": "Kilo Gateway",
@@ -93,11 +94,16 @@ def live_runs() -> list[dict]:
 
 
 def main() -> None:
-    data = {"routes": routes("route_audit_audit1.json"), "exact": exact_test(), "runs": live_runs()}
+    data = {
+        "routes": routes("route_audit_audit1.json"),
+        "wide": routes("route_audit_wide.json"),
+        "exact": exact_test(),
+        "runs": live_runs(),
+    }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     page = (ROOT / "demo" / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", payload)
     (ROOT / "docs" / "index.html").write_text(page, encoding="utf-8")
-    print(f"docs/index.html: {len(page):,} characters, {len(data['routes'])} routes, {len(data['runs'])} runs")
+    print(f"docs/index.html: {len(page):,} characters, {len(data['routes'])} router routes, {len(data['wide'])} wide routes, {len(data['runs'])} runs")
 
 
 if __name__ == "__main__":
