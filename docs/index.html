@@ -139,6 +139,7 @@ function compare(asked,answered){
   if(!a||!b)return"missing";
   if(a===b)return"same";
   if(["auto","free","default"].includes(a))return"any";
+  if(/-latest/i.test(asked)&&b.startsWith(a+"-")&&/^[a-z]?\d/.test(b.slice(a.length+1)))return"pin";
   const [s,l]=a.length<=b.length?[a,b]:[b,a];
   return l.startsWith(s+"-")&&PIN.test(l.slice(s.length+1))?"pin":"swap";
 }

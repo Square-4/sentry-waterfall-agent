@@ -28,6 +28,8 @@ ANSWERED = "gen_ai.response.model"
 _ROUTER_CHOICE = {"auto", "free", "default"}
 # Cloud prefixes that are not part of the model name, e.g. "us.anthropic.claude-...".
 _CLOUD_PREFIX = re.compile(r"^(?:(?:us|eu|apac|global)\.)?(?:anthropic|amazon|meta|mistral|cohere)\.")
+# What may follow the family name when "-latest" is resolved: a version, not a size like "mini".
+_LATEST = re.compile(r"^[a-z]?\d")
 # What a provider adds when it resolves an alias: a date, a build number, or "-v1".
 _VERSION_PIN = re.compile(r"^(?:\d{8}|\d{4}-\d{2}-\d{2}|\d{3,4}|v\d+)(?:-(?:preview|v\d+))?$")
 
@@ -46,6 +48,9 @@ def is_model_swap(asked: Any, answered: Any, same: Iterable[tuple[str, str]] = (
     if not a or not b or a == b or a in _ROUTER_CHOICE:
         return False
     if any({a, b} == {normalize(x), normalize(y)} for x, y in same):
+        return False
+    # "glm-latest" lets the provider pick the version, so "glm-5.3" is a fair answer.
+    if "-latest" in asked.lower() and b.startswith(a + "-") and _LATEST.match(b[len(a) + 1 :]):
         return False
     short, long = sorted((a, b), key=len)
     return not (long.startswith(short + "-") and _VERSION_PIN.match(long[len(short) + 1 :]))
