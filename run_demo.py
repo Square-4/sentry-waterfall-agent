@@ -136,6 +136,13 @@ def main() -> None:
     captured_spans: list[dict[str, Any]] = []
     router_url = os.getenv("LIVE_ROUTER_URL", "http://127.0.0.1:8080").strip().rstrip("/")
     if args.live:
+        try:
+            httpx.get(router_url, timeout=15)
+        except httpx.HTTPError as exc:
+            raise SystemExit(
+                f"--live needs a router at {router_url} ({type(exc).__name__}). "
+                "Set LIVE_ROUTER_URL, or leave out --live to use the mock providers."
+            ) from None
         print(f"[live] Real models through {router_url} (slots: {', '.join(s.model_id for s in LIVE_LADDER)})")
     dsn = os.getenv("SENTRY_DSN", "").strip()
     env_name = os.getenv("SENTRY_ENVIRONMENT", "development").strip() or "development"

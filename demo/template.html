@@ -146,15 +146,16 @@ const NAMES={"kimi-k3.1-pro":"Kimi K3.1 Pro","glm-5.3":"GLM-5.3","minimax-m3.1-f
 const nice=m=>NAMES[short(m)]||short(m);
 
 // Same rules as sentry_model_swap.py; tests/test_demo_page.py keeps the two in step.
-const normalize=m=>m.trim().toLowerCase().split("/").pop().split(":")[0].replaceAll("@","-").replace(/^(?:(?:us|eu|apac|global)\.)?(?:anthropic|amazon|meta|mistral|cohere)\./,"").replace(/-free$/,"").replace(/-latest$/,"").replaceAll(".","-");
-const PIN=/-(\d{4}-\d{2}-\d{2}|\d{8}|\d{6}|\d{3,4}|v\d+)(?:-preview|-v\d+)?$/;
-const split=n=>{const p=n.match(PIN);return p?[n.slice(0,p.index),p[1].replaceAll("-","")]:[n,""]};
+const normalize=m=>m.trim().toLowerCase().split("/").pop().replace(/:(?:free|nitro|floor|online|exacto|extended|thinking|beta|latest|\d+)$/,"").replaceAll("@","-").replace(/^(?:(?:[a-z]{2}|apac|global)\.)?(?:anthropic|amazon|meta|mistral|cohere)\./,"").replace(/-free$/,"").replace(/-latest$/,"").replace(/[.:]/g,"-");
+const PIN=/-(\d{4}-\d{2}-\d{2}|preview-\d{2}-\d{2,4}|\d{2}-\d{4}|\d{8}|\d{6}|\d{3,4}|v\d+)(?:-preview|-v\d+)?$/;
+const split=n=>{const p=n.match(PIN);const [f,v]=p?[n.slice(0,p.index),p[1].replace(/\D/g,"")]:[n,""];return[f.replace(/-0$/,""),v]};
 function compare(asked,answered){
   const a=normalize(asked),b=normalize(answered);
   if(!a||!b||asked.includes("://"))return"missing";
   if(a===b)return"same";
   if(["auto","free","default"].includes(a))return"any";
   if(/-latest/i.test(asked)&&b.startsWith(a+"-")&&/^[a-z]?\d/.test(b.slice(a.length+1)))return"pin";
+  if(/-latest/i.test(asked)&&a===b.split("-").filter(t=>!/^v?\d+$/.test(t)).join("-"))return"pin";
   const [x,xp]=split(a),[y,yp]=split(b);
   if(x!==y)return"swap";
   const [s,l]=xp.length<=yp.length?[xp,yp]:[yp,xp];
@@ -206,7 +207,7 @@ show("swapped");
 const wp={};
 D.wide.forEach(r=>{const x=wp[r.p]||(wp[r.p]={n:0,h:0,s:0,f:0,a:0});x.n++;if(r.v==="honest")x.h++;else if(r.v==="swapped")x.s++;else x.f++;x.a+=r.c.filter(c=>c.a).length});
 const wCalls=D.wide.flatMap(r=>r.c),wAns=wCalls.filter(c=>c.a).length,wHon=D.wide.filter(r=>r.v==="honest").length,wSw=D.wide.filter(r=>r.v==="swapped").length,wFail=D.wide.filter(r=>r.v==="failed").length;
-$("widesum").textContent=`To check if swapping is common elsewhere, I probed ${D.wide.length} free routes across ${Object.keys(wp).length} other providers (${wCalls.length} calls, ${wAns} answers). ${wHon} routes returned the right model, ${wFail} gave no answer, and only ${wSw} changed its name. InferAll was the outlier.`;
+$("widesum").textContent=`To check if swapping is common elsewhere, I probed ${D.wide.length} free routes across ${Object.keys(wp).length} other providers (${wCalls.length} calls, ${wAns} answers). ${wHon} routes returned the right model, ${wFail} gave no answer, and only ${wSw} changed its name. In my tests, InferAll was the outlier.`;
 $("wide").innerHTML=Object.keys(wp).sort().map(p=>{const x=wp[p];return`<tr><td data-l="Provider">${esc(p)}</td><td data-l="Routes">${x.n}</td><td data-l="Right model" class="good">${x.h}</td><td data-l="Different name" class="${x.s?"bad":"none"}">${x.s}</td><td data-l="No answer" class="none">${x.f}</td><td data-l="Answers">${x.a}</td></tr>`}).join("");
 
 const LIB={"openai":"OpenAI","openai-agents":"OpenAI Agents SDK","anthropic":"Anthropic","google-genai":"Google GenAI","langchain":"LangChain","litellm":"LiteLLM","huggingface_hub":"Hugging Face","pydantic-ai-slim":"Pydantic AI","mistralai":"Mistral"};

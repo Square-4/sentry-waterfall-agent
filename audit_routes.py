@@ -187,8 +187,14 @@ async def _targets(client: httpx.AsyncClient, args: argparse.Namespace) -> tuple
         return f"{base}/chat/completions", slots, headers
 
     router_url = os.getenv("LIVE_ROUTER_URL", "http://127.0.0.1:8080").strip().rstrip("/")
-    status = (await client.get(f"{router_url}/status", timeout=15)).json()
-    slots = [s for s in status["slots"] if s.get("configured")]
+    try:
+        status = (await client.get(f"{router_url}/status", timeout=15)).json()
+        slots = [s for s in status["slots"] if s.get("configured")]
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(
+            f"No router with a /status page at {router_url} ({type(exc).__name__}). Set LIVE_ROUTER_URL, or audit any "
+            "OpenAI-compatible provider with --base-url, --models and --api-key-env."
+        ) from None
     if args.only:
         slots = [s for s in slots if any(k in s["slot_id"] for k in args.only.split(","))]
     return f"{router_url}/v1/chat/completions", slots, headers
