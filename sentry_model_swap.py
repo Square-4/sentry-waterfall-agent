@@ -1,0 +1,73 @@
+"""Catch silent model swaps in Sentry Agent Tracing. One file, standard library only.
+
+Sentry already records the model you asked for (`gen_ai.request.model`) and the model that
+answered (`gen_ai.response.model`), but it does not compare them, and a swapped call still
+looks healthy. This hook compares them on any span that has
+both, whether an integration (OpenAI, Anthropic, LiteLLM, ...) or your own code made it:
+
+    import sentry_sdk
+    from sentry_model_swap import model_swap_guard
+
+    sentry_sdk.init(dsn="...", traces_sample_rate=1.0, before_send_span=model_swap_guard())
+
+A swapped span gets `model_swap.detected: true` and `model_swap.detail: "asked -> answered"`.
+Search or alert on `has:model_swap.detail`.
+
+Version pins are not swaps: `claude-haiku-4-5` answered by `claude-haiku-4-5-20251001` is fine.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Callable, Iterable
+
+REQUESTED = "gen_ai.request.model"
+ANSWERED = "gen_ai.response.model"
+
+# Asking for one of these means "you choose", so any answer is what you asked for.
+_ROUTER_CHOICE = {"auto", "free", "default"}
+# Cloud prefixes that are not part of the model name, e.g. "us.anthropic.claude-...".
+_CLOUD_PREFIX = re.compile(r"^(?:(?:us|eu|apac|global)\.)?(?:anthropic|amazon|meta|mistral|cohere)\.")
+# What a provider adds when it resolves an alias: a date, a build number, or "-v1".
+_VERSION_PIN = re.compile(r"^(?:\d{8}|\d{4}-\d{2}-\d{2}|\d{3,4}|v\d+)(?:-(?:preview|v\d+))?$")
+
+
+def normalize(model: str) -> str:
+    """Drop the vendor path, price tags (':free', '-free') and '-latest' from a model id."""
+    name = model.strip().lower().rsplit("/", 1)[-1].split(":", 1)[0].replace("@", "-")
+    return _CLOUD_PREFIX.sub("", name).removesuffix("-free").removesuffix("-latest")
+
+
+def is_model_swap(asked: Any, answered: Any, same: Iterable[tuple[str, str]] = ()) -> bool:
+    """True when `answered` is a different model from `asked`, not just a pinned version of it."""
+    if not isinstance(asked, str) or not isinstance(answered, str):
+        return False
+    a, b = normalize(asked), normalize(answered)
+    if not a or not b or a == b or a in _ROUTER_CHOICE:
+        return False
+    if any({a, b} == {normalize(x), normalize(y)} for x, y in same):
+        return False
+    short, long = sorted((a, b), key=len)
+    return not (long.startswith(short + "-") and _VERSION_PIN.match(long[len(short) + 1 :]))
+
+
+def model_swap_guard(
+    then: Callable[[Any, Any], Any] | None = None,
+    same: Iterable[tuple[str, str]] = (),
+) -> Callable[[Any, Any], Any]:
+    """Build a `before_send_span` hook.
+
+    then: your own `before_send_span` hook, called afterwards.
+    same: pairs of names to treat as one model, e.g. [("my-alias", "gpt-5.5")].
+    """
+    pairs = tuple(same)
+
+    def hook(span: Any, hint: Any) -> Any:
+        attributes = span.get("attributes") or {}
+        asked, answered = attributes.get(REQUESTED), attributes.get(ANSWERED)
+        if is_model_swap(asked, answered, pairs):
+            attributes["model_swap.detected"] = True
+            attributes["model_swap.detail"] = f"{asked} -> {answered}"
+        return then(span, hint) if then else span
+
+    return hook

@@ -14,6 +14,7 @@ import httpx
 
 from cooldown import CooldownManager
 from pricing import DEFAULT_LADDER, SlotSpec, estimate_cost_usd, estimate_tokens
+from sentry_model_swap import is_model_swap
 from telemetry import set_span_error, set_span_json, start_agent_span
 
 
@@ -87,18 +88,6 @@ def _error_detail(resp: httpx.Response) -> str:
     except Exception:
         pass
     return resp.text[:300]
-
-
-def _model_mismatch(requested: str, answered: str) -> bool:
-    """True when a provider answers as a different model family than the one requested."""
-    if not requested or not answered:
-        return False
-
-    def norm(name: str) -> str:
-        return name.strip().lower().rsplit("/", 1)[-1]
-
-    req, ans = norm(requested), norm(answered)
-    return not (ans.startswith(req) or req.startswith(ans))
 
 
 def _http_error_type(status_code: int) -> str:
@@ -354,7 +343,7 @@ class WaterfallRouter:
                     span.set_attribute("waterfall.fallback_triggered", False)
                     response_model = str(data.get("model") or slot.upstream_model or slot.model_id)
                     span.set_attribute("gen_ai.response.model", response_model)
-                    mismatch = _model_mismatch(slot.upstream_model, response_model)
+                    mismatch = is_model_swap(slot.upstream_model, response_model)
                     span.set_attribute("waterfall.model_mismatch", mismatch)
                     if mismatch:
                         # HTTP 200 with a usable answer, but from a different model than the slot's rank promises.

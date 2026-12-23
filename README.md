@@ -102,8 +102,23 @@ Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls,
 
 The five swapped models were then requested from InferAll directly, with its default routing and with `X-Inferall-Routing: exact` (`results/route_audit_inferall_auto1.json`, `results/route_audit_inferall_exact1.json`). Default: 5 of 5 answered as Nemotron. Exact: GLM-5.3 returned `410` (end of life 2026-10-28), Mistral Large 4 returned `410` (end of life 2026-12-15), Kimi K3.1 Pro and MiniMax M3.1 Flash gave no answer within 60 s (3 of 3 each). GLM-5.3 Flash gave no answer within 45 s (3 of 3) in a retest the next morning (`results/route_audit_inferall_exact2.json`), because the first try hit the account's daily free limit. That limit also cut short some GLM-5.3 and Mistral calls.
 
+## Catch swaps in your own agent
+
+`sentry_model_swap.py` is one file with no dependencies. Sentry records `gen_ai.request.model` and `gen_ai.response.model` but does not compare them; this hook does, on any span that has both:
+
+```python
+import sentry_sdk
+from sentry_model_swap import model_swap_guard
+
+sentry_sdk.init(dsn="...", traces_sample_rate=1.0, before_send_span=model_swap_guard())
+```
+
+Swapped spans get `model_swap.detected` and `model_swap.detail` (`"asked -> answered"`). Search or alert on `has:model_swap.detail`. Dated or numbered versions of the same model are not flagged. Use `model_swap_guard(same=[("my-alias", "gpt-5.5")])` for your own aliases and `then=` to keep an existing `before_send_span` hook.
+
 ## Files
 
+- `sentry_model_swap.py`: the drop-in swap detector
+- `demo/`: the template and build script for the demo page (`docs/index.html`)
 - `pricing.py`: mock slot ladder (context caps, latencies, prices) and the live ladder
 - `cooldown.py`: thread-safe per-slot cooldown state
 - `mock_providers.py`: local FastAPI mock server (`429`, empty SSE `200`, healthy `3.2k` slot, expensive `128k` fallback)
@@ -116,6 +131,7 @@ The five swapped models were then requested from InferAll directly, with its def
 - `results/`: saved live run metrics and the route audit
 - `tests/test_agent.py`: unit and span checks
 - `tests/test_live_router.py`: live-mode logic (model swap, all slots failing, audit verdicts) against a fake upstream
+- `tests/test_model_swap.py`, `tests/test_demo_page.py`: the swap rules, also run through Sentry's own OpenAI integration and against the demo page
 
 ## License
 

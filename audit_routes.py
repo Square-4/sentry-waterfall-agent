@@ -30,7 +30,8 @@ from sentry_sdk.integrations.fastapi import FastApiIntegration
 from sentry_sdk.integrations.starlette import StarletteIntegration
 
 from telemetry import clear_conversation, init_sentry, set_conversation, set_span_error, set_span_json, start_agent_span
-from waterfall_router import _error_detail, _http_error_type, _model_mismatch
+from sentry_model_swap import is_model_swap
+from waterfall_router import _error_detail, _http_error_type
 
 ROOT_DIR = Path(__file__).resolve().parent
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
@@ -51,6 +52,7 @@ async def _audit_slot(
     timeout_s: float,
     conversation_id: str,
     headers: dict[str, str] | None = None,
+    pause_s: float = 0.0,
 ) -> dict[str, Any]:
     slot_id = slot["slot_id"]
     requested = str(slot.get("model_id") or "")
@@ -71,6 +73,8 @@ async def _audit_slot(
     ) as agent_span:
         set_span_json(agent_span, "gen_ai.input.messages", [{"role": "user", "content": f"Audit route {slot_id}"}])
         for i in range(calls):
+            if pause_s:
+                await asyncio.sleep(pause_s)
             messages = [{"role": "user", "content": QUESTION}]
             t0 = time.perf_counter()
             with start_agent_span(
@@ -107,7 +111,7 @@ async def _audit_slot(
                         msg = (data.get("choices") or [{}])[0].get("message") or {}
                         said = _strip_source_note(str(msg.get("content") or ""))
                         usage = data.get("usage") or {}
-                        mismatch = _model_mismatch(requested, answered)
+                        mismatch = is_model_swap(requested, answered)
                         row.update(answered=answered, said=said[:160], mismatch=mismatch)
                         span.set_attribute("gen_ai.response.model", answered or requested)
                         span.set_attribute("waterfall.model_mismatch", mismatch)
@@ -202,7 +206,7 @@ async def main_async(args: argparse.Namespace) -> None:
                 # Each route gets its own scope so concurrent audits never share a trace.
                 with sentry_sdk.isolation_scope():
                     return await _audit_slot(
-                        client, chat_url, slot, args.calls, args.timeout, conversation_id, headers
+                        client, chat_url, slot, args.calls, args.timeout, conversation_id, headers, args.pause
                     )
 
         report = await asyncio.gather(*(one(s) for s in slots))
@@ -229,6 +233,7 @@ def main() -> None:
     parser.add_argument("--calls", type=int, default=3)
     parser.add_argument("--parallel", type=int, default=6)
     parser.add_argument("--timeout", type=float, default=45.0)
+    parser.add_argument("--pause", type=float, default=0.0, help="Seconds to wait before each call, for providers with a per-minute limit.")
     parser.add_argument("--run-tag", default="audit1")
     parser.add_argument("--only", default="", help="Comma-separated substrings of slot ids to audit (default: all).")
     parser.add_argument("--base-url", default="", help="Audit this OpenAI-compatible API (e.g. https://host/v1) instead of my router.")

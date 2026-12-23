@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which model really answered?</title>
+<meta name="description" content="Check whether your AI provider answered with the model you asked for, and browse an audit of 45 routes traced with Sentry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a17);--ink:light-dark(#10211d,#e9f2ee);--soft:light-dark(#54645f,#a3b5af);--line:light-dark(#d5ddd9,#28403a);--panel:light-dark(#f0f5f2,#12261f);--bad:light-dark(#b93420,#ff8f7c);--good:light-dark(#00664f,#7fd6b8);--wait:light-dark(#ff6f59,#ff6f59);--work:light-dark(#00463c,#4fa88f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:17ch}
+h2{font-size:clamp(25px,3.4vw,34px);max-width:26ch}
+p{margin:12px 0 0;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.hero{background:#00463c;color:#fff}
+.hero p{color:#cfe3dc}
+.board{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid #2f6d62}
+.board li{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid #2f6d62;font:600 clamp(16px,2.3vw,23px)/1.25 "Inter Tight",Inter,sans-serif;overflow-wrap:anywhere}
+.board small{display:block;font:400 13px/1.4 Inter,sans-serif;color:#a9cbc1}
+.board .to{color:#ffa798}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:26px 0 0}
+.facts div{font-size:15px;color:#cfe3dc}
+.facts b{display:block;font:700 clamp(30px,5vw,46px)/1 "Inter Tight",Inter,sans-serif;color:#e6f5c8;margin-bottom:6px}
+.check{background:var(--panel)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;margin-top:22px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,textarea{width:100%;font:16px/1.45 ui-monospace,Consolas,monospace;padding:11px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 15px;border-radius:6px;border:1px solid var(--soft);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:is(button,input,textarea,a,summary):focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.verdict{margin-top:20px;padding:18px 20px;border-radius:8px;background:var(--bg);border:2px solid var(--line)}
+.verdict b{display:block;font:700 23px/1.2 "Inter Tight",Inter,sans-serif}
+.verdict[data-v=bad]{border-color:var(--bad)}.verdict[data-v=bad] b{color:var(--bad)}
+.verdict[data-v=good]{border-color:var(--good)}.verdict[data-v=good] b{color:var(--good)}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--soft);font-size:14px}
+th,td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}.none{color:var(--soft)}
+.runs{margin-top:22px;display:grid;gap:7px}
+.run{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:12px;align-items:center;font-size:14px}
+.run .t{display:flex;height:20px;gap:2px}
+.run i{display:block;height:100%}.run i:last-child{border-radius:0 4px 4px 0}
+.w{background:var(--wait)}.k{background:var(--work)}
+.run span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.gap{height:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:18px}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+pre{background:#00463c;color:#eef7f2;padding:18px;border-radius:8px;font:14px/1.6 ui-monospace,Consolas,monospace;margin:18px 0 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}
+.note{color:var(--soft);font-size:14px}
+footer{background:#00463c;color:#cfe3dc;font-size:15px}footer a{color:#fff}
+@media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}.facts{gap:12px}.facts div{font-size:13px}.board li{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:8px}.run{grid-template-columns:66px minmax(0,1fr) 54px;gap:8px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 8em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;width:7.5em;color:var(--soft);font-weight:400}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="in">
+<h1>I asked for five models. One other model answered.</h1>
+<p>All five came back <code>200 OK</code> with a good answer and no error. Only the traces showed who wrote it.</p>
+<ul class="board" id="board"></ul>
+<div class="facts" id="facts"></div>
+</div></header>
+
+<main>
+<section class="band check"><div class="in">
+<h2>Check your own provider</h2>
+<p>Type the model you asked for, then paste the model name from the response, or the whole JSON response. Everything stays in your browser.</p>
+<div class="form">
+<div><label for="asked">Model you asked for</label><input id="asked" spellcheck="false" autocomplete="off"></div>
+<div><label for="got">Response, or the model name in it</label><textarea id="got" spellcheck="false"></textarea></div>
+</div>
+<div class="row" id="samples"><span class="note">Try:</span></div>
+<div class="verdict" id="verdict" role="status"><b></b><span></span></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>The swap was hiding two retired models</h2>
+<p>InferAll swaps models by default and documents it. It also names the real model in every response. I sent the same requests with that turned off (<code>X-Inferall-Routing: exact</code>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Asked for</th><th>Default routing</th><th>Swapping off</th></tr></thead><tbody id="exact"></tbody></table></div>
+<p class="note">One account, 23 December 2026, up to three answered or timed-out calls per model; calls that hit my free limits are left out. InferAll no longer lists GLM-5.3 or Mistral Large 4 among its models, but by default still answers requests for them.</p>
+</div></section>
+
+<section class="band check"><div class="in">
+<h2>All 45 routes in my router</h2>
+<p>Three calls each on 22 December 2026, with the route pinned so the router could not fall back. Some models appear more than once because the router has several routes to them.</p>
+<div class="row" id="filter" role="group" aria-label="Filter routes"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Asked for</th><th>Provider</th><th>Result</th><th>Answered by, or why not</th></tr></thead><tbody id="routes"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2 id="runhead"></h2>
+<p>The same four-turn incident conversation on real free models. The old version retried a dead route before every answer. The fixed one skips a route after it fails.</p>
+<div class="key"><span><i class="w"></i>Waiting on timeouts</span><span><i class="k"></i>Everything else</span></div>
+<div class="runs" id="runs"></div>
+</div></section>
+
+<section class="band check"><div class="in">
+<h2>Catch this in your own agent</h2>
+<p>Sentry records both model names but does not compare them. This one-file hook does, on any AI span that carries both names, whichever Python integration made it. Version pins such as <code>claude-haiku-4-5</code> → <code>claude-haiku-4-5-20251001</code> are not flagged.</p>
+<pre id="code">import sentry_sdk
+from sentry_model_swap import model_swap_guard
+
+sentry_sdk.init(
+    dsn="...",
+    traces_sample_rate=1.0,
+    before_send_span=model_swap_guard(),
+)</pre>
+<div class="row"><button id="copy" type="button">Copy</button><a href="https://github.com/Square-4/sentry-waterfall-agent/blob/main/sentry_model_swap.py">Get sentry_model_swap.py</a></div>
+<p>Then add a Sentry metric monitor on spans matching <code>has:model_swap.detail</code>, above 0 per hour.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">Built from the saved results in <a href="https://github.com/Square-4/sentry-waterfall-agent">Square-4/sentry-waterfall-agent</a> for the Sentry Agent Tracing Challenge. Free providers change from day to day, so your results can differ.</div></footer>
+
+<script>{
+const D={"routes":[{"p":"Google AI Studio","m":"gemini-4-hydrogen","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Google AI Studio","m":"gemini-4-hydrogen","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Google AI Studio","m":"gemini-4-hydrogen","v":"honest","c":[{"a":"gemini-4-hydrogen","x":null},{"a":"gemini-4-hydrogen","x":null},{"a":null,"x":"503 busy"}]},{"p":"Google AI Studio","m":"gemini-4-hydrogen","v":"honest","c":[{"a":"gemini-4-hydrogen","x":null},{"a":"gemini-4-hydrogen","x":null},{"a":"gemini-4-hydrogen","x":null}]},{"p":"Google AI Studio","m":"gemini-4-hydrogen","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Google AI Studio","m":"gemini-4-hydrogen","v":"failed","c":[{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Numes","m":"moonshotai/kimi-k3.1-pro:free","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Numes","m":"moonshotai/kimi-k3.1-pro:free","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"InferAll","m":"moonshotai/kimi-k3.1-pro","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]},{"p":"InferAll","m":"moonshotai/kimi-k3.1-pro","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]},{"p":"NVIDIA NIM","m":"moonshotai/kimi-k3.1-pro","v":"failed","c":[{"a":null,"x":"timeout"},{"a":null,"x":"timeout"},{"a":null,"x":"timeout"}]},{"p":"OrcaRouter","m":"tencent/hy4-preview-free","v":"failed","c":[{"a":null,"x":"404 not available"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"OrcaRouter","m":"tencent/hy4-preview-free","v":"failed","c":[{"a":null,"x":"429 rate limit"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"AMD Token Factory","m":"DeepSeek-V4.1-Flash","v":"honest","c":[{"a":"self-dploy/DeepSeek-V4.1-Flash","x":null},{"a":"self-dploy/DeepSeek-V4.1-Flash","x":null},{"a":"self-dploy/DeepSeek-V4.1-Flash","x":null}]},{"p":"OrcaRouter","m":"deepseek/deepseek-v4.1-flash-free","v":"failed","c":[{"a":null,"x":"404 not available"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"OrcaRouter","m":"deepseek/deepseek-v4.1-flash-free","v":"failed","c":[{"a":null,"x":"404 not available"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Numes","m":"deepseek/deepseek-v4.1-flash:free","v":"honest","c":[{"a":"deepseek/deepseek-v4.1-flash:free","x":null},{"a":null,"x":"429 rate limit"},{"a":null,"x":"skipped after a failure"}]},{"p":"Numes","m":"deepseek/deepseek-v4.1-flash:free","v":"failed","c":[{"a":null,"x":"429 rate limit"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"OVHcloud","m":"DeepSeek-V4.1-Flash-1017","v":"failed","c":[{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Zro","m":"deepseek-v4.1-flash","v":"honest","c":[{"a":"deepseek-v4.1-flash","x":null},{"a":"deepseek-v4.1-flash","x":null},{"a":"deepseek-v4.1-flash","x":null}]},{"p":"InferAll","m":"z-ai/glm-5.3","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]},{"p":"InferAll","m":"z-ai/glm-5.3","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]},{"p":"Numes","m":"z-ai/glm-5.3:free","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Numes","m":"z-ai/glm-5.3:free","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"OpenRouter","m":"baidu/ernie-5.5-flash-preview:free","v":"failed","c":[{"a":null,"x":"404 not available"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"OpenRouter","m":"baidu/ernie-5.5-flash-preview:free","v":"failed","c":[{"a":null,"x":"404 not available"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Kilo Gateway","m":"baidu/ernie-5.5-flash-preview:free","v":"failed","c":[{"a":null,"x":"404 not available"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"NVIDIA NIM","m":"minimaxai/minimax-m3.1-flash","v":"failed","c":[{"a":null,"x":"timeout"},{"a":null,"x":"timeout"},{"a":null,"x":"timeout"}]},{"p":"InferAll","m":"minimaxai/minimax-m3.1-flash","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]},{"p":"InferAll","m":"minimaxai/minimax-m3.1-flash","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]},{"p":"NVIDIA NIM","m":"stepfun-ai/step-5-preview","v":"failed","c":[{"a":null,"x":"timeout"},{"a":null,"x":"timeout"},{"a":null,"x":"timeout"}]},{"p":"InferAll","m":"stepfun-ai/step-5-preview","v":"failed","c":[{"a":null,"x":"timeout"},{"a":null,"x":"timeout"},{"a":null,"x":"timeout"}]},{"p":"InferAll","m":"stepfun-ai/step-5-preview","v":"failed","c":[{"a":null,"x":"timeout"},{"a":null,"x":"timeout"},{"a":null,"x":"timeout"}]},{"p":"AMD Token Factory","m":"GLM-5.3-Flash","v":"honest","c":[{"a":"self-dploy/GLM-5.3-Flash","x":null},{"a":"self-dploy/GLM-5.3-Flash","x":null},{"a":null,"x":"429 rate limit"}]},{"p":"OrcaRouter","m":"z-ai/glm-5.3-flash-free","v":"honest","c":[{"a":"zai-org/glm-5.3-flash","x":null},{"a":"zai-org/glm-5.3-flash","x":null},{"a":"zai-org/glm-5.3-flash","x":null}]},{"p":"OrcaRouter","m":"z-ai/glm-5.3-flash-free","v":"honest","c":[{"a":"zai-org/glm-5.3-flash","x":null},{"a":"zai-org/glm-5.3-flash","x":null},{"a":"zai-org/glm-5.3-flash","x":null}]},{"p":"Numes","m":"z-ai/glm-5.3-flash:free","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"Numes","m":"z-ai/glm-5.3-flash:free","v":"failed","c":[{"a":null,"x":"503 busy"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"InferAll","m":"z-ai/glm-5.3-flash","v":"failed","c":[{"a":null,"x":"my free limit"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"InferAll","m":"z-ai/glm-5.3-flash","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":null,"x":"429 rate limit"}]},{"p":"NVIDIA NIM","m":"z-ai/glm-5.3-flash","v":"failed","c":[{"a":null,"x":"timeout"},{"a":null,"x":"timeout"},{"a":null,"x":"timeout"}]},{"p":"AMD Token Factory","m":"MiMo-V2.6-Flash","v":"honest","c":[{"a":"self-dploy/MiMo-V2.6-Flash","x":null},{"a":"self-dploy/MiMo-V2.6-Flash","x":null},{"a":null,"x":"429 rate limit"}]},{"p":"NVIDIA NIM","m":"mistralai/mistral-large-4-1t-a52b","v":"failed","c":[{"a":null,"x":"410 retired"},{"a":null,"x":"410 retired"},{"a":null,"x":"410 retired"}]},{"p":"InferAll","m":"mistralai/mistral-large-4-1t-a52b","v":"failed","c":[{"a":null,"x":"my free limit"},{"a":null,"x":"skipped after a failure"},{"a":null,"x":"skipped after a failure"}]},{"p":"InferAll","m":"mistralai/mistral-large-4-1t-a52b","v":"swapped","c":[{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null},{"a":"nvidia/nemotron-3-ultra-550b-a55b","x":null}]}],"exact":[{"m":"moonshotai/kimi-k3.1-pro","auto":"nvidia/nemotron-3-ultra-550b-a55b","s":4.52,"x":{"timeout":3}},{"m":"z-ai/glm-5.3","auto":"nvidia/nemotron-3-ultra-550b-a55b","s":3.89,"x":{"my free limit":2,"410 retired":1},"eol":"2026-10-28"},{"m":"minimaxai/minimax-m3.1-flash","auto":"nvidia/nemotron-3-ultra-550b-a55b","s":17.96,"x":{"timeout":3}},{"m":"z-ai/glm-5.3-flash","auto":"nvidia/nemotron-3-ultra-550b-a55b","s":20.09,"x":{"my free limit":3,"timeout":3}},{"m":"mistralai/mistral-large-4-1t-a52b","auto":"nvidia/nemotron-3-ultra-550b-a55b","s":2.92,"x":{"410 retired":2,"my free limit":1},"eol":"2026-12-15"}],"runs":[{"k":"buggy","n":1,"t":282.7,"w":200.2,"s":8,"a":9},{"k":"buggy","n":2,"t":238.4,"w":160.1,"s":8,"a":8},{"k":"buggy","n":3,"t":142.7,"w":60.1,"s":9,"a":9},{"k":"buggy","n":4,"t":268.3,"w":180.1,"s":9,"a":9},{"k":"buggy","n":5,"t":216.4,"w":140.1,"s":9,"a":9},{"k":"fixed","n":1,"t":61.9,"w":20.0,"s":1,"a":10},{"k":"fixed","n":2,"t":62.8,"w":20.0,"s":1,"a":9},{"k":"fixed","n":3,"t":68.6,"w":20.0,"s":1,"a":12},{"k":"fixed","n":4,"t":53.9,"w":0,"s":1,"a":11},{"k":"fixed","n":5,"t":43.8,"w":0,"s":1,"a":9}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const short=m=>m.split("/").pop();
+const NAMES={"kimi-k3.1-pro":"Kimi K3.1 Pro","glm-5.3":"GLM-5.3","minimax-m3.1-flash":"MiniMax M3.1 Flash","glm-5.3-flash":"GLM-5.3 Flash","mistral-large-4-1t-a52b":"Mistral Large 4","nemotron-3-ultra-550b-a55b":"Nemotron 3 Ultra"};
+const nice=m=>NAMES[short(m)]||short(m);
+
+// Same rules as sentry_model_swap.py; tests/test_demo_page.py keeps the two in step.
+const normalize=m=>m.trim().toLowerCase().split("/").pop().split(":")[0].replaceAll("@","-").replace(/^(?:(?:us|eu|apac|global)\.)?(?:anthropic|amazon|meta|mistral|cohere)\./,"").replace(/-free$/,"").replace(/-latest$/,"");
+const PIN=/^(?:\d{8}|\d{4}-\d{2}-\d{2}|\d{3,4}|v\d+)(?:-(?:preview|v\d+))?$/;
+function compare(asked,answered){
+  const a=normalize(asked),b=normalize(answered);
+  if(!a||!b)return"missing";
+  if(a===b)return"same";
+  if(["auto","free","default"].includes(a))return"any";
+  const [s,l]=a.length<=b.length?[a,b]:[b,a];
+  return l.startsWith(s+"-")&&PIN.test(l.slice(s.length+1))?"pin":"swap";
+}
+function modelIn(text){
+  const t=text.trim();
+  const m=t.match(/"model"\s*:\s*"([^"]+)"/);
+  if(m)return m[1];
+  return /^[^\s{}"]+$/.test(t)?t:"";
+}
+
+const count=v=>D.routes.filter(r=>r.v===v).length;
+const calls=D.routes.flatMap(r=>r.c),answers=calls.filter(c=>c.a).length;
+const swapped=D.routes.flatMap(r=>r.v==="swapped"?r.c.filter(c=>c.a):[]).length;
+$("board").innerHTML=D.exact.map(r=>`<li><span><small>Asked for</small>${esc(nice(r.m))}</span><span aria-hidden="true">→</span><span class="to"><small>Answered</small>${esc(nice(r.auto))}</span></li>`).join("");
+$("facts").innerHTML=[[calls.length,"test calls to "+D.routes.length+" routes"],[answers,"got an answer"],[swapped,"of those came from a model I didn't ask for"]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join("");
+
+const samples=[["A swap","moonshotai/kimi-k3.1-pro",'{"id":"chatcmpl-1","model":"nvidia/nemotron-3-ultra-550b-a55b","choices":[]}'],["A version pin","claude-haiku-4-5","claude-haiku-4-5-20251001"],["A smaller sibling","gpt-4o","gpt-4o-mini"]];
+function check(){
+  const asked=$("asked").value.trim(),raw=$("got").value.trim(),got=modelIn(raw),v=$("verdict");
+  const r=asked&&got?compare(asked,got):"missing";
+  const say={swap:["bad","✕ A different model answered",`You asked for ${asked}. The response says ${got}.`],same:["good","✓ You got the model you asked for",`The response says ${got}.`],pin:["good","✓ Same model, pinned version",`${got} is a dated or numbered version of ${asked}.`],any:["good","✓ You let the provider choose",`You asked for ${asked}, and ${got} answered.`],missing:["","Waiting for both names",raw&&!got?"I couldn't find a \"model\" field in that response. If your provider doesn't send one, you can't check it this way.":"Fill in both boxes to compare them."]}[r];
+  v.dataset.v=say[0];v.children[0].textContent=say[1];v.children[1].textContent=say[2];
+}
+samples.forEach(([t,a,g])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{$("asked").value=a;$("got").value=g;check()};$("samples").append(b)});
+$("asked").oninput=$("got").oninput=check;
+$("asked").value=samples[0][1];$("got").value=samples[0][2];check();
+
+const day=d=>new Date(d+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+$("exact").innerHTML=D.exact.map(r=>{
+  const n=r.x,parts=[];
+  if(r.eol)parts.push(`<span class="bad">✕ Retired since ${esc(day(r.eol))}</span>`);
+  if(n.timeout)parts.push(`<span class="bad">✕ No answer</span>, timed out ${n.timeout} of ${n.timeout}`);
+  if(n.answered)parts.push(`<span class="good">✓ Answered</span>, ${n.answered}`);
+  return `<tr><td data-l="Asked for">${esc(nice(r.m))}</td><td data-l="Default">${esc(nice(r.auto))} in ${Math.round(r.s)} s</td><td data-l="Swapping off">${parts.join("<br>")||"Not tested"}</td></tr>`}).join("");
+
+const V={swapped:["bad","✕ Different model"],honest:["good","✓ Right model"],failed:["none","– No answer"]};
+function show(f){
+  document.querySelectorAll("#filter button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  $("routes").innerHTML=D.routes.filter(r=>f==="all"||r.v===f).map(r=>{
+    const c={};r.c.forEach(x=>{const k=x.a||x.x;c[k]=(c[k]||0)+1});
+    return `<tr><td data-l="Asked for">${esc(short(r.m))}</td><td data-l="Provider">${esc(r.p)}</td><td data-l="Result" class="${V[r.v][0]}">${V[r.v][1]}</td><td data-l="Details">${Object.entries(c).map(([k,n])=>`${esc(short(k))}${n>1?` × ${n}`:""}`).join(", ")}</td></tr>`}).join("");
+}
+$("filter").innerHTML=[["swapped","Different model"],["honest","Right model"],["failed","No answer"],["all","All"]].map(([f,t])=>`<button type="button" data-f="${f}">${t} (${f==="all"?D.routes.length:count(f)})</button>`).join("");
+$("filter").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.f)};
+show("swapped");
+
+const med=k=>{const a=D.runs.filter(r=>r.k===k).map(r=>r.t).sort((x,y)=>x-y);return Math.round(a[a.length>>1])};
+$("runhead").textContent=`From ${med("buggy")} seconds to ${med("fixed")} in a typical run`;
+const max=Math.max(...D.runs.map(r=>r.t));
+$("runs").innerHTML=["buggy","fixed"].map(k=>D.runs.filter(r=>r.k===k).map(r=>`<div class="run" title="${r.t} s in total, ${r.w} s waiting on timeouts, ${r.s} of ${r.a} answers from a different model"><span>${k==="buggy"?"Before":"Fixed"} ${r.n}</span><span class="t">${r.w?`<i class="w" style="width:${r.w/max*100}%"></i>`:""}<i class="k" style="width:${(r.t-r.w)/max*100}%"></i></span><span>${Math.round(r.t)} s</span></div>`).join("")).join('<div class="gap"></div>');
+
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("code").textContent);$("copy").textContent="Copied"}catch{$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy",1800)};
+}</script>
+</body>
+</html>

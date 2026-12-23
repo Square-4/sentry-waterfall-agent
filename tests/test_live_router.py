@@ -10,7 +10,8 @@ import pytest
 
 from cooldown import CooldownManager
 from pricing import LIVE_LADDER
-from waterfall_router import AllSlotsExhaustedError, WaterfallRouter, _model_mismatch
+from sentry_model_swap import is_model_swap
+from waterfall_router import AllSlotsExhaustedError, WaterfallRouter
 
 MESSAGES = [{"role": "user", "content": "hi"}]
 
@@ -47,10 +48,10 @@ def _call(router: WaterfallRouter):
 
 
 def test_model_mismatch_detection():
-    assert _model_mismatch("moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3-ultra-550b-a55b")
-    assert not _model_mismatch("deepseek-v4.1-flash", "deepseek-v4.1-flash")
-    assert not _model_mismatch("deepseek-v4.1-flash", "DeepSeek-V4.1-Flash-1017")
-    assert not _model_mismatch("", "anything")
+    assert is_model_swap("moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3-ultra-550b-a55b")
+    assert not is_model_swap("deepseek-v4.1-flash", "deepseek-v4.1-flash")
+    assert not is_model_swap("deepseek-v4.1-flash", "DeepSeek-V4.1-Flash-1017")
+    assert not is_model_swap("", "anything")
 
 
 def test_swapped_model_is_flagged_then_skipped_when_fixed():
