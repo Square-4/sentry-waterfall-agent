@@ -131,7 +131,7 @@ sentry_sdk.init(
 <h2>Where Sentry can't see the swap</h2>
 <p>I ran nine AI libraries against a local server that always answers as a different model, then read what <code>sentry-sdk</code> <span id="sdkv"></span> recorded. Most get it right. When streaming, two show the model you asked for as if it had answered.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Library</th><th>Normal call</th><th>Streaming call</th></tr></thead><tbody id="libs"></tbody></table></div>
-<p class="note">The OpenAI Agents row also happened with a real provider: the answer said "My name is Nemotron 3 Ultra" and Sentry recorded Kimi K3.1 Pro. LiteLLM's own stream already carries the requested name, so Sentry can't know better. Repeat it with <a href="https://github.com/Square-4/sentry-waterfall-agent/blob/main/check_integrations.py">check_integrations.py</a>, no API keys needed.</p>
+<p class="note">The OpenAI Agents row also happened with a real provider: the answer said "My name is Nemotron 3 Ultra" and Sentry recorded Kimi K3.1 Pro (<a href="https://github.com/getsentry/sentry-python/issues/8613">sentry-python#8613</a>). LiteLLM's own stream already carries the requested name, so Sentry can't know better. Repeat it with <a href="https://github.com/Square-4/sentry-waterfall-agent/blob/main/check_integrations.py">check_integrations.py</a>, no API keys needed.</p>
 </div></section>
 </main>
 

@@ -132,7 +132,7 @@ The hook compares the two names Sentry recorded, so it is only as good as those 
 | google-genai | real model | answering model missing ([#5812](https://github.com/getsentry/sentry-python/issues/5812)) |
 | mistralai | answering model missing ([#7999](https://github.com/getsentry/sentry-python/issues/7999)) | no span for `chat.stream` |
 
-`check_live_streaming.py` repeats the openai-agents case against a real provider and also saves the name from the raw HTTP response. Asking InferAll for Kimi K3.1 Pro, Nemotron answered every time; Sentry recorded Nemotron for the normal call and Kimi for the streaming one (`results/live_streaming_check.json`). The Agents SDK builds its final streamed response from the requested name, and the integration copies it. The real name is only in the chunks. `patches/sentry-openai-agents-streaming.diff` reads it from there. Sentry's bot drafted a similar fix in October ([#7810](https://github.com/getsentry/sentry-python/pull/7810)), which was closed without being merged.
+`check_live_streaming.py` repeats the openai-agents case against a real provider and also saves the name from the raw HTTP response. Asking InferAll for Kimi K3.1 Pro, Nemotron answered every time; Sentry recorded Nemotron for the normal call and Kimi for the streaming one (`results/live_streaming_check.json`). The Agents SDK builds its final streamed response from the requested name, and the integration copies it. The real name is only in the chunks. `patches/sentry-openai-agents-streaming.diff` reads it from there. Sentry's bot drafted a similar fix in October ([#7810](https://github.com/getsentry/sentry-python/pull/7810)), which was closed without being merged. Filed as [#8613](https://github.com/getsentry/sentry-python/issues/8613).
 
 ## Files
 
