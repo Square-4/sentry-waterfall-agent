@@ -15,7 +15,8 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 METRICS = [
     ("Total time (s)", "total_latency_s"),
     ("Model calls", "chat_attempts_total"),
-    ("Timeouts and other failures", "chat_failures_other"),
+    ("Failed model calls", "failed_calls"),
+    ("Waiting on timeouts (s)", "timeout_wait_s"),
     ("Answers from a swapped model", "model_mismatches"),
     ("Tool calls", "tool_calls_total"),
     ("Failed tool calls", "tool_calls_failed"),
@@ -25,13 +26,27 @@ METRICS = [
 ]
 
 
+def add_failure_metrics(run: dict) -> dict:
+    """Count every failed attempt (timeouts, 429s, other errors) and the time lost to timeouts."""
+    failed = [
+        a
+        for a in run.get("attempts_log", [])
+        if a["status"] != "ok" and not a["status"].startswith("skipped")
+    ]
+    run["failed_calls"] = len(failed)
+    run["timeout_wait_s"] = sum(
+        a["latency_s"] for a in failed if "timeout" in (a["error_message"] or "").lower()
+    )
+    return run
+
+
 def load_runs() -> dict[str, list[dict]]:
     runs: dict[str, list[dict]] = {"buggy": [], "fixed": []}
     for path in sorted(RESULTS_DIR.glob("live_run_*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         for mode in runs:
             if mode in data:
-                runs[mode].append(data[mode])
+                runs[mode].append(add_failure_metrics(data[mode]))
     return runs
 
 

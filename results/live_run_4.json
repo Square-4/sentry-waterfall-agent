@@ -1,0 +1,549 @@
+{
+  "buggy": {
+    "mode": "live-buggy",
+    "conversation_id": "conv_live_buggy_live_r4",
+    "total_latency_s": 268.297,
+    "turns_completed": 4,
+    "chat_attempts_total": 18,
+    "chat_failures_429": 0,
+    "chat_failures_empty_stream": 0,
+    "skipped_cooldown": 0,
+    "skipped_context": 0,
+    "tool_calls_total": 5,
+    "tool_calls_failed": 0,
+    "input_tokens_total": 119730,
+    "output_tokens_total": 2124,
+    "estimated_cost_usd": 0.0,
+    "winning_slots": [
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall",
+      "live-2-kimi-k31-pro-inferall"
+    ],
+    "peak_prompt_tokens": 20828,
+    "chat_failures_other": 9,
+    "turns_failed": 0,
+    "model_mismatches": 9,
+    "saved_summaries": [
+      {
+        "incident_id": "INC-20261220-0615-waterfall-auto",
+        "root_cause": "waterfall-auto latency spike caused by two concurrent slot failures: 1) slot-1-primary-pro hit HTTP 429 (rpm_exhausted, retry_after=60s) at 06:15:14Z per RB-104 \u2014 no cooldown/atomic rotate triggered so subsequent turns retried hot slot adding 300-800ms tail latency; 2) slot-2-secondary-stream returned HTTP 200 with 64 prelude chunks but zero payload chunks (EmptyStreamError) at 06:15:29Z per RB-117 \u2014 upstream proxy emitted only keepalive comments before close, causing fallback-loop re-entry and extra hop latency. Both slots lacked automated cooldown/rotation, forcing deeper waterfall hops (slot-3 context-limit skip at 06:15:44Z) and cumulative slowdown.",
+        "action_item": "1) Enforce RB-104: add atomic Retry-After parsing + 60s cooldown flag on slot-1; rotate to slot-2 immediately on 429. 2) Enforce RB-117: buffer MAX_STREAM_PRELUDE_CHUNKS (e.g. 16); treat zero-payload EOF as EmptyStreamError; place slot-2 in 300s cooldown and emit Sentry span error. 3) Add integration test simulating 429 + empty-stream cascade to verify waterfall skip latency < 50ms."
+      },
+      {
+        "incident_id": "INC-2026-1220",
+        "root_cause": "waterfall-auto latency & cost spike caused by three consecutive slot failures in the router ladder: 1) slot-1-primary-pro HTTP 429 (rpm_exhausted, retry_after=60s) at 06:15:14Z \u2014 no cooldown/rotate, retries added 300-800 ms tail latency; 2) slot-2-secondary-stream HTTP 200 with 64 prelude chunks but 0 payload chunks (EmptyStreamError) at 06:15:29Z \u2014 upstream proxy emitted only keepalive comments, silently re-entering fallback loop; 3) slot-3-tertiary-cheap skipped at 06:15:44Z (context_limit_94pct, est 3640 tokens > 3200 limit), spilling to expensive slot-4-fallback-heavy. Missing automated cooldown/rotation on first two slots forced every turn deeper into the ladder, compounding latency and token cost.",
+        "action_item": "1) Enforce RB-104: atomic Retry-After parsing + 60s cooldown flag on slot-1; immediate rotate to healthy sibling on 429. 2) Enforce RB-117: buffer MAX_STREAM_PRELUDE_CHUNKS (16); treat zero-payload EOF as EmptyStreamError; 300s cooldown + Sentry span error on slot-2. 3) Add pre-dispatch token-estimation guard to route large contexts straight to heavy slot, avoiding cheap-slot spillover. 4) Integration test simulating 429 -> empty-stream -> context-limit cascade; target waterfall-skip latency < 50ms."
+      }
+    ],
+    "attempts_log": [
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.045365299999958,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 5.1015056000001096,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.014725,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 4.5238641999999345,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.01340540000001,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 8.951573299999836,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.010766800000056,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 17.744916800000283,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.01604950000001,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 17.885858799999824,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.008089299999938,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 7.836050800000066,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.01903459999994,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 11.65601740000011,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.01459479999994,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 9.056509900000037,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "error",
+        "latency_s": 20.00601719999986,
+        "error_message": "ReadTimeout: "
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 5.378610599999774,
+        "error_message": null
+      }
+    ]
+  },
+  "fixed": {
+    "mode": "live-fixed",
+    "conversation_id": "conv_live_fixed_live_r4",
+    "total_latency_s": 53.918,
+    "turns_completed": 4,
+    "chat_attempts_total": 12,
+    "chat_failures_429": 1,
+    "chat_failures_empty_stream": 0,
+    "skipped_cooldown": 20,
+    "skipped_context": 0,
+    "tool_calls_total": 7,
+    "tool_calls_failed": 0,
+    "input_tokens_total": 36210,
+    "output_tokens_total": 5498,
+    "estimated_cost_usd": 0.0,
+    "winning_slots": [
+      "live-2-kimi-k31-pro-inferall",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro",
+      "live-3-deepseek-v41-flash-zro"
+    ],
+    "peak_prompt_tokens": 6856,
+    "chat_failures_other": 0,
+    "turns_failed": 0,
+    "model_mismatches": 1,
+    "saved_summaries": [
+      {
+        "incident_id": "router-2026-12-20T06:15Z-waterfall-auto (PROVISIONAL \u2014 confirm real ID)",
+        "root_cause": "Two independent slot failures in the waterfall-auto ladder on router, both starting ~06:15:14Z. (1) slot-1-primary-pro returned HTTP 429 reason=rpm_exhausted with retry_after=60s \u2014 the hot slot was not circuit-broken, so subsequent turns kept retrying it and paid the 60s wait each time. (2) slot-2-secondary-stream returned HTTP 200 with prelude_chunks=64, payload_chunks=0, error=EmptyStreamError \u2014 a silent empty SSE stream that burned a full slot attempt without producing tokens. Queue depth climbed 0->6 on worker w1 and 2-3 on w3 over the same window; heartbeats show cache_hit=true throughout, so this is slot exhaustion, not cache or capacity. Per RB-104 and RB-117, both failure modes are retryable-but-uncooled slots, which is what turns a single-slot outage into ladder-wide latency.",
+        "action_item": "Per RB-104: on 429, trip a per-slot circuit breaker immediately using Retry-After seconds so later turns skip slot-1-primary-pro until the 60s window expires instead of re-hitting it. Per RB-117: buffer prelude chunks up to MAX_STREAM_PRELUDE_CHUNKS and treat zero-payload EOF as EmptyStreamError, then cool down slot-2-secondary-stream so it is skipped rather than re-attempted. Then re-check queue depth on w1/w3 to confirm it drains. Note: router log pull was truncated (60 entries scanned, 20 returned), so confirm there are no additional failing slots before closing."
+      },
+      {
+        "incident_id": "router-2026-12-20T06:15Z-waterfall-auto (PROVISIONAL \u2014 confirm real ID)",
+        "root_cause": "UPDATED for cost angle. Two slots failed in the waterfall-auto ladder at ~06:15Z, different modes, neither cooled down: (1) slot-1-primary-pro HTTP 429 reason=rpm_exhausted retry_after=60s; (2) slot-2-secondary-stream HTTP 200 prelude_chunks=64 payload_chunks=0 EmptyStreamError. Latency cause: every turn re-walks the ladder, pays the 60s Retry-After, then lands on a dead stream; w1 queue_depth 0->6. Cost cause: the same un-cooled retries are billed \u2014 429 attempts are charged, and the empty stream billed 64 prelude chunks of input for zero output tokens. cache_hit=true throughout, so not cache/capacity. CAVEAT: billing log pull returned events byte-identical to router (same ts, same slots, same workers, only svc= differs), and no cost/token/spend fields exist anywhere in the logs \u2014 so the cost spike is a mechanism-level inference, NOT measured. Log backend may be ignoring the service filter; investigate before trusting per-service attributions.",
+        "action_item": "Stop latency and retry spend with the same two changes: per RB-104 trip a per-slot circuit breaker on 429 using Retry-After seconds so slot-1-primary-pro is skipped for the 60s window; per RB-117 buffer prelude chunks to MAX_STREAM_PRELUDE_CHUNKS, raise EmptyStreamError on zero-payload EOF, and cool down slot-2-secondary-stream so it is skipped not re-attempted. Breakers cap both wall-clock and billed retry spend. Then confirm w1/w3 queue_depth drains. Still open: log pulls are truncated (60 scanned/20 returned) and billing data is unverified/duplicated \u2014 pull real cost metrics for waterfall-auto before quoting a dollar figure."
+      },
+      {
+        "incident_id": "INC-2026-1220",
+        "root_cause": "Two slots in the waterfall-auto ladder on router failed within a 15s window on 2026-12-20 and neither was cooled down, producing both the latency and cost spike. (1) slot-1-primary-pro returned HTTP 429 reason=rpm_exhausted retry_after=60s at 06:15:14Z. (2) slot-2-secondary-stream returned HTTP 200 with prelude_chunks=64 payload_chunks=0 error=EmptyStreamError at 06:15:29Z \u2014 a silent empty SSE stream that passes a status-code health check but emits no tokens. Latency mechanism: every turn re-walks the ladder, pays the 60s Retry-After, then lands on the dead stream; w1 queue_depth 0->6, w3 2-3. Cost mechanism: the un-cooled retries are billable \u2014 repeated 429 attempts yield nothing, and the empty stream billed 64 prelude chunks of input for zero output tokens. cache_hit=true on every heartbeat, so this is slot availability, not cache miss or capacity. Runbook matches: RB-104 (429 RPM spikes) and RB-117 (silent empty SSE streams).",
+        "action_item": "1) Per RB-104: trip a per-slot circuit breaker immediately on 429 using Retry-After seconds so slot-1-primary-pro is skipped for the 60s window instead of re-selected. 2) Per RB-117: buffer prelude chunks up to MAX_STREAM_PRELUDE_CHUNKS, treat zero-payload EOF as EmptyStreamError, and cool down slot-2-secondary-stream so it is skipped rather than re-attempted. 3) Confirm w1/w3 queue_depth drains after breakers are live. 4) Pull real cost/token metrics for waterfall-auto before quoting a spend figure. CAVEATS FOR ON-CALL: log pulls are truncated (60 entries scanned, 20 returned) so additional failing slots cannot be ruled out; and the billing service log returned events byte-identical to the router log (same ts, slots, workers; only svc= differed) with no cost/token fields present anywhere \u2014 the cost spike is a mechanism-level inference, not a measurement, and the log backend may be ignoring the service filter."
+      }
+    ],
+    "attempts_log": [
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "http_429",
+        "latency_s": 0.11256660000026386,
+        "error_message": "HTTP 429 rate limit on live-1-kimi-k31-pro-nim (Retry-After=60s): [pinned_slot_failed] Pinned slot 'rank12_nim_kimi_k31_pro_k1' failed: Error code: 429 | {'status': 429, 'title': 'Too Many Requests'} | {\"status\":429,\"title\":\"Too Many Requests\"}"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "ok",
+        "latency_s": 17.517972399999962,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 1.077580200000284,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 4.323432299999695,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 3.1328011999999035,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 2.152829699999984,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 4.925127900000007,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 1.681181099999776,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 7.580827400000089,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 5.220192599999791,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 3.464699799999835,
+        "error_message": null
+      },
+      {
+        "slot_id": "live-1-kimi-k31-pro-nim",
+        "rank": 12,
+        "provider_name": "nvidia-nim",
+        "model_id": "rank12_nim_kimi_k31_pro_k1",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:RPM"
+      },
+      {
+        "slot_id": "live-2-kimi-k31-pro-inferall",
+        "rank": 12,
+        "provider_name": "inferall",
+        "model_id": "rank12_inferall_kimi_k31_pro_k2",
+        "status": "skipped_cooldown",
+        "latency_s": 0.0,
+        "error_message": "cooldown:MODEL_MISMATCH"
+      },
+      {
+        "slot_id": "live-3-deepseek-v41-flash-zro",
+        "rank": 20,
+        "provider_name": "zro",
+        "model_id": "rank20_zro_deepseek_v41_flash_k1",
+        "status": "ok",
+        "latency_s": 2.716752599999836,
+        "error_message": null
+      }
+    ]
+  }
+}

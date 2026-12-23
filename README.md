@@ -69,7 +69,16 @@ To be told about swaps, create a Sentry metric monitor on spans with the filter 
 
 InferAll documents this: its default `auto` routing may answer a busy free model with another free model and names the real one in the response's `model` field (`X-Inferall-Routing: exact` turns it off). The provider is honest; my router just never read that field.
 
-Set `LIVE_INFERALL_SLOT` to pick which InferAll key the live ladder uses (each account gets 25 free calls a day). Each finished run is kept in `results/live_run_<n>.json`; `python summarize_runs.py` prints medians and ranges across them.
+Set `LIVE_INFERALL_SLOT` to pick which InferAll key the live ladder uses (each account gets 25 free calls a day). Each finished run is kept in `results/live_run_<n>.json`; `python summarize_runs.py` prints medians and ranges across them. Five runs of each version on 22 and 23 Dec 2026, median (min-max):
+
+| | Buggy (n=5) | Fixed (n=5) |
+|---|---:|---:|
+| Total time (s) | 238.4 (142.7-282.7) | 61.9 (43.8-68.6) |
+| Failed model calls | 9 (8-10) | 1 (1-2) |
+| Waiting on timeouts (s) | 160.1 (60.1-200.2) | 20.0 (0.0-20.0) |
+| Answers from a swapped model | 9 (8-9) | 1 (1-1) |
+| Input tokens | 119,216 (114,704-119,730) | 36,040 (23,757-46,769) |
+| Output tokens | 2,124 (1,828-2,190) | 4,865 (3,822-5,498) |
 
 ## Route audit: which model does each route really serve?
 
@@ -91,7 +100,7 @@ Result on 22 Dec 2026 (`results/route_audit_audit1.json`): 45 routes, 135 calls,
 
 ### What the swap was hiding
 
-The five swapped models were then requested from InferAll directly, with its default routing and with `X-Inferall-Routing: exact` (`results/route_audit_inferall_auto1.json`, `results/route_audit_inferall_exact1.json`). Default: 5 of 5 answered as Nemotron. Exact: GLM-5.3 returned `410` (end of life 2026-10-28), Mistral Large 4 returned `410` (end of life 2026-12-15), Kimi K3.1 Pro and MiniMax M3.1 Flash gave no answer within 60 s (3 of 3 each). GLM-5.3 Flash is untested because the account's daily free limit was reached, which also cut short some GLM-5.3 and Mistral calls.
+The five swapped models were then requested from InferAll directly, with its default routing and with `X-Inferall-Routing: exact` (`results/route_audit_inferall_auto1.json`, `results/route_audit_inferall_exact1.json`). Default: 5 of 5 answered as Nemotron. Exact: GLM-5.3 returned `410` (end of life 2026-10-28), Mistral Large 4 returned `410` (end of life 2026-12-15), Kimi K3.1 Pro and MiniMax M3.1 Flash gave no answer within 60 s (3 of 3 each). GLM-5.3 Flash gave no answer within 45 s (3 of 3) in a retest the next morning (`results/route_audit_inferall_exact2.json`), because the first try hit the account's daily free limit. That limit also cut short some GLM-5.3 and Mistral calls.
 
 ## Files
 

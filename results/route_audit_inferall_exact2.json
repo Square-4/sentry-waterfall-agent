@@ -1,0 +1,26 @@
+[
+  {
+    "slot_id": "z-ai/glm-5.3-flash",
+    "label": null,
+    "provider": "inferall",
+    "requested_model": "z-ai/glm-5.3-flash",
+    "verdict": "failed",
+    "calls": [
+      {
+        "call": 1,
+        "latency_s": 46.55,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 2,
+        "latency_s": 45.38,
+        "error": "ReadTimeout: "
+      },
+      {
+        "call": 3,
+        "latency_s": 45.35,
+        "error": "ReadTimeout: "
+      }
+    ]
+  }
+]
