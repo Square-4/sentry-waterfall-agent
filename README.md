@@ -13,7 +13,7 @@ Built for the DEV.to Sentry Agent Tracing Challenge (`#sentrychallenge`).
 
 ## Catch swaps in your own agent
 
-`sentry_model_swap.py` is one file with no dependencies. Sentry records `gen_ai.request.model` and `gen_ai.response.model` but does not compare them ([filed as getsentry/sentry-python#8612](https://github.com/getsentry/sentry-python/issues/8612)); this hook does, on any span that has both:
+`sentry_model_swap.py` is one file with no dependencies. Sentry records `gen_ai.request.model` and `gen_ai.response.model` but does not compare them ([filed as getsentry/sentry-python#8612](https://github.com/getsentry/sentry-python/issues/8612)); this hook does, on any span that has both. It needs `sentry-sdk` 3.x:
 
 ```python
 import sentry_sdk

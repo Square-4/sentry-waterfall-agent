@@ -93,12 +93,12 @@ async def _audit_slot(
                 set_span_json(span, "gen_ai.input.messages", messages)
                 row: dict[str, Any] = {"call": i + 1}
                 try:
-                    resp = await client.post(
-                        chat_url,
-                        json={"model": slot_id, "messages": messages, "max_tokens": 200},
-                        headers=headers,
-                        timeout=timeout_s,
-                    )
+                    body = {"model": slot_id, "messages": messages, "max_tokens": 200}
+                    resp = await client.post(chat_url, json=body, headers=headers, timeout=timeout_s)
+                    if resp.status_code == 400 and "max_completion_tokens" in resp.text:
+                        # OpenAI's newer models reject "max_tokens" and name the replacement.
+                        body["max_completion_tokens"] = body.pop("max_tokens")
+                        resp = await client.post(chat_url, json=body, headers=headers, timeout=timeout_s)
                     row["latency_s"] = round(time.perf_counter() - t0, 2)
                     row["http_status"] = resp.status_code
                     span.set_attribute("waterfall.http_status", resp.status_code)
@@ -113,7 +113,10 @@ async def _audit_slot(
                         usage = data.get("usage") or {}
                         mismatch = is_model_swap(requested, answered)
                         row.update(answered=answered, said=said[:160], mismatch=mismatch)
-                        span.set_attribute("gen_ai.response.model", answered or requested)
+                        # Never fill a missing name with the requested one: that would hide a swap.
+                        if answered:
+                            span.set_attribute("gen_ai.response.model", answered)
+                        span.set_attribute("waterfall.response_model_missing", not answered)
                         span.set_attribute("waterfall.model_mismatch", mismatch)
                         span.set_attribute("gen_ai.usage.input_tokens", int(usage.get("prompt_tokens") or 0))
                         span.set_attribute("gen_ai.usage.output_tokens", int(usage.get("completion_tokens") or 0))

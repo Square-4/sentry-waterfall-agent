@@ -341,8 +341,11 @@ class WaterfallRouter:
 
                     span.set_attribute("waterfall.http_status", 200)
                     span.set_attribute("waterfall.fallback_triggered", False)
-                    response_model = str(data.get("model") or slot.upstream_model or slot.model_id)
-                    span.set_attribute("gen_ai.response.model", response_model)
+                    # Never fill a missing name with the requested one: that would hide a swap.
+                    response_model = str(data.get("model") or "")
+                    if response_model:
+                        span.set_attribute("gen_ai.response.model", response_model)
+                    span.set_attribute("waterfall.response_model_missing", not response_model)
                     mismatch = is_model_swap(slot.upstream_model, response_model)
                     span.set_attribute("waterfall.model_mismatch", mismatch)
                     if mismatch:

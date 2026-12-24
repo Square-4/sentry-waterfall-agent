@@ -79,6 +79,7 @@ async def run_triage_conversation(
     chat_failures_429 = 0
     chat_failures_empty_stream = 0
     chat_failures_other = 0
+    turns_completed = 0
     turns_failed = 0
     model_mismatches = 0
     skipped_cooldown = 0
@@ -110,6 +111,7 @@ async def run_triage_conversation(
                 set_span_json(agent_span, "gen_ai.input.messages", history)
 
                 final_assistant_msg: dict[str, Any] | None = None
+                final_slot = ""
                 for _hop in range(max_tool_hops_per_turn):
                     # Child span: gen_ai.chat (one per upstream waterfall attempt).
                     try:
@@ -158,7 +160,8 @@ async def run_triage_conversation(
                             elif att.status != "ok":
                                 chat_failures_other += 1
 
-                    winning_slots.append(response.slot.slot_id)
+                    final_slot = response.slot.slot_id
+                    winning_slots.append(final_slot)
                     if response.model_mismatch:
                         model_mismatches += 1
                     input_tokens_total += response.input_tokens
@@ -169,6 +172,7 @@ async def run_triage_conversation(
 
                     tool_calls = response.message.get("tool_calls") or []
                     if not tool_calls:
+                        turns_completed += 1
                         final_assistant_msg = response.message
                         break
 
@@ -224,7 +228,7 @@ async def run_triage_conversation(
 
                 if final_assistant_msg is not None:
                     set_span_json(agent_span, "gen_ai.output.messages", [final_assistant_msg])
-                agent_span.set_attribute("waterfall.final_slot", winning_slots[-1] if winning_slots else "")
+                agent_span.set_attribute("waterfall.final_slot", final_slot)
     finally:
         clear_conversation()
 
@@ -232,7 +236,7 @@ async def run_triage_conversation(
         mode=mode,
         conversation_id=conversation_id,
         total_latency_s=round(time.perf_counter() - t_start, 3),
-        turns_completed=len(turns),
+        turns_completed=turns_completed,
         chat_attempts_total=chat_attempts_total,
         chat_failures_429=chat_failures_429,
         chat_failures_empty_stream=chat_failures_empty_stream,
