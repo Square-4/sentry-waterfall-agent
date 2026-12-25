@@ -22,11 +22,11 @@ from sentry_model_swap import model_swap_guard
 sentry_sdk.init(dsn="...", traces_sample_rate=1.0, before_send_span=model_swap_guard())
 ```
 
-Swapped spans get `model_swap.detected` and `model_swap.detail` (`"asked -> answered"`). Search or alert on `has:model_swap.detail`. Dated or numbered versions of the same model are not flagged. Use `model_swap_guard(same=[("my-alias", "gpt-5.5")])` for your own aliases and `then=` to keep an existing `before_send_span` hook.
+Swapped spans get `model_swap.detected` and `model_swap.detail` (`"asked -> answered"`). Search or alert on `has:model_swap.detail`. Answers nobody named get `model_swap.unverified`. Dated or numbered versions of the same model are not flagged. Use `model_swap_guard(same=[("my-alias", "gpt-5.5")])` for your own aliases and `then=` to keep an existing `before_send_span` hook.
 
 ### Where it can't help: swaps Sentry itself doesn't see
 
-The hook compares the two names Sentry recorded, so it is only as good as those names. `check_integrations.py` points nine AI libraries at a local server that always answers as a different model, and reads back what Sentry recorded. It needs no API keys. Results with `sentry-sdk` 3.1.0 on 23 Dec 2026 (`results/integration_check.json`):
+The hook compares the two names Sentry recorded, so it is only as good as those names. `check_integrations.py` points nine AI libraries at a local server that always answers as a different model, and reads back what Sentry recorded. It needs no API keys. A missing name does not stay missing: Sentry's server [fills it in with the requested one](https://github.com/getsentry/relay/blob/2fade7c98223a2dfd1b3fee6d0a173f917a59fa3/relay-event-normalization/src/eap/ai.rs#L59-L71), so in Sentry it looks like a match ([first seen by zkasuran](https://dev.to/zkasuran/sentrys-trace-said-gemini-flash-latest-google-served-gemini-36-flash-2j7a) with Gemini streaming). The hook marks those spans `model_swap.unverified` before they are sent. Results with `sentry-sdk` 3.1.0 on 23 Dec 2026 (`results/integration_check.json`):
 
 | Library | Normal call | Streaming call |
 |---|---|---|
@@ -34,8 +34,8 @@ The hook compares the two names Sentry recorded, so it is only as good as those 
 | huggingface_hub (with `base_url`) | real model, but the server's URL as the requested one | same |
 | **openai-agents** (Chat Completions) | real model | **shows the requested model as the one that answered** |
 | **litellm** | real model | **shows the requested model** (LiteLLM's own stream chunks already carry that name) |
-| google-genai | real model | answering model missing ([#5812](https://github.com/getsentry/sentry-python/issues/5812)) |
-| mistralai | answering model missing ([#7999](https://github.com/getsentry/sentry-python/issues/7999)) | no span for `chat.stream` |
+| google-genai | real model | answering model missing, so Sentry shows the requested one ([#5812](https://github.com/getsentry/sentry-python/issues/5812)) |
+| mistralai | answering model missing, so Sentry shows the requested one ([#7999](https://github.com/getsentry/sentry-python/issues/7999)) | no span for `chat.stream` |
 
 `check_live_streaming.py` repeats the openai-agents case against a real provider and also saves the name from the raw HTTP response. Asking InferAll for Kimi K3.1 Pro, Nemotron answered every time; Sentry recorded Nemotron for the normal call and Kimi for the streaming one (`results/live_streaming_check.json`). The Agents SDK builds its final streamed response from the requested name, and the integration copies it. The real name is only in the chunks. `patches/sentry-openai-agents-streaming.diff` reads it from there. Sentry's bot drafted a similar fix in October ([#7810](https://github.com/getsentry/sentry-python/pull/7810)), which was closed without being merged. Filed as [#8613](https://github.com/getsentry/sentry-python/issues/8613).
 

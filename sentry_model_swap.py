@@ -2,8 +2,8 @@
 
 Sentry already records the model you asked for (`gen_ai.request.model`) and the model that
 answered (`gen_ai.response.model`), but it does not compare them, and a swapped call still
-looks healthy. This hook compares them on any span that has
-both, whether an integration (OpenAI, Anthropic, LiteLLM, ...) or your own code made it:
+looks healthy. This hook compares them on any span that has both, whether an integration
+(OpenAI, Anthropic, LiteLLM, ...) or your own code made it:
 
     import sentry_sdk
     from sentry_model_swap import model_swap_guard
@@ -12,6 +12,10 @@ both, whether an integration (OpenAI, Anthropic, LiteLLM, ...) or your own code 
 
 A swapped span gets `model_swap.detected: true` and `model_swap.detail: "asked -> answered"`.
 Search or alert on `has:model_swap.detail`.
+
+If nothing recorded who answered, the span gets `model_swap.unverified: true`. This has to happen
+here, before the span is sent: Sentry's server fills a missing `gen_ai.response.model` with the
+requested name, so in Sentry an unknown answer looks the same as a matching one.
 
 Version pins are not swaps: `claude-haiku-4-5` answered by `claude-haiku-4-5-20251001` is fine.
 """
@@ -23,6 +27,9 @@ from typing import Any, Callable, Iterable
 
 REQUESTED = "gen_ai.request.model"
 ANSWERED = "gen_ai.response.model"
+OPERATION = "gen_ai.operation.name"
+# Calls that get an answer from a model. Agent and tool spans can carry the requested name too.
+_MODEL_CALLS = {"chat", "text_completion", "generate_content", "responses"}
 
 # Asking for one of these means "you choose", so any answer is what you asked for.
 _ROUTER_CHOICE = {"auto", "free", "default"}
@@ -98,6 +105,8 @@ def model_swap_guard(
         if is_model_swap(asked, answered, pairs):
             attributes["model_swap.detected"] = True
             attributes["model_swap.detail"] = f"{asked} -> {answered}"
+        elif asked and not answered and attributes.get(OPERATION) in _MODEL_CALLS and span.get("status") != "error":
+            attributes["model_swap.unverified"] = True
         return then(span, hint) if then else span
 
     return hook

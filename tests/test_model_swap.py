@@ -94,6 +94,23 @@ def test_custom_pairs_and_chained_hook():
     assert out["model_swap.detected"] is True and out["mine"] == 1
 
 
+@pytest.mark.parametrize(
+    "attributes, status, unverified",
+    [
+        ({"gen_ai.operation.name": "chat"}, "ok", True),
+        ({"gen_ai.operation.name": "generate_content", "gen_ai.response.model": ""}, "ok", True),
+        ({"gen_ai.operation.name": "chat", "gen_ai.response.model": "asked"}, "ok", False),
+        ({"gen_ai.operation.name": "chat", "gen_ai.response.model": "other"}, "ok", False),
+        ({"gen_ai.operation.name": "chat"}, "error", False),  # no answer, so nobody to name
+        ({"gen_ai.operation.name": "invoke_agent"}, "ok", False),
+        ({}, "ok", False),
+    ],
+)
+def test_marks_answers_nobody_named(attributes, status, unverified):
+    span = {"status": status, "attributes": {"gen_ai.request.model": "asked", **attributes}}
+    assert ("model_swap.unverified" in model_swap_guard()(span, {})["attributes"]) is unverified
+
+
 class _SwappingProvider(BaseHTTPRequestHandler):
     """An OpenAI-compatible server that answers as vendor/other-model, except when asked for 'pinned'."""
 

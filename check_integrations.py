@@ -268,6 +268,7 @@ def check(name: str) -> list[dict]:
             "answered_recorded": recorded, "library_returns": returned, "span_status": status,
             "result": verdict(recorded, len(found), answer_name(stream)),
             "caught_by_guard": bool(values.get("model_swap.detected")),
+            "marked_unverified": bool(values.get("model_swap.unverified")),
         })
     return rows
 
@@ -291,7 +292,8 @@ def main() -> None:
         rows += (new := json.loads(line[5:]))
         for r in new:
             kind = "stream" if r["stream"] else "whole"
-            print(f"{r['library']:18} {r['version']:9} {kind:7} {r['result']:34} guard {'caught it' if r['caught_by_guard'] else '-'}")
+            print(f"{r['library']:18} {r['version']:9} {kind:7} {r['result']:34} guard "
+                  f"{'caught it' if r['caught_by_guard'] else 'marked it unverified' if r['marked_unverified'] else '-'}")
     if not sys.argv[1:]:
         payload = {"sentry_sdk": metadata.version("sentry-sdk"), "rows": rows}
         RESULTS.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
