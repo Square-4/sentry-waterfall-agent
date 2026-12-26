@@ -11,7 +11,8 @@
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "openai",
@@ -23,7 +24,8 @@
    "library_returns": "other-model-stream",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "openai-agents",
@@ -35,7 +37,8 @@
    "library_returns": null,
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "openai-agents",
@@ -47,7 +50,8 @@
    "library_returns": null,
    "span_status": "ok",
    "result": "WRONG: shows the requested model",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": false
   },
   {
    "library": "anthropic",
@@ -59,7 +63,8 @@
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "anthropic",
@@ -71,7 +76,8 @@
    "library_returns": "other-model-stream",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "google-genai",
@@ -83,7 +89,8 @@
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "google-genai",
@@ -95,7 +102,8 @@
    "library_returns": "other-model-stream",
    "span_status": "ok",
    "result": "answering model missing",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": true
   },
   {
    "library": "langchain",
@@ -107,7 +115,8 @@
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "langchain",
@@ -119,7 +128,8 @@
    "library_returns": "other-model-stream",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "litellm",
@@ -131,7 +141,8 @@
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "litellm",
@@ -143,31 +154,34 @@
    "library_returns": "asked-model",
    "span_status": "ok",
    "result": "WRONG: shows the requested model",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": false
   },
   {
    "library": "huggingface_hub",
    "version": "2.8.0",
    "stream": false,
-   "requested_recorded": "http://127.0.0.1:58726/v1",
+   "requested_recorded": "http://127.0.0.1:61742/v1",
    "answered": "other-model-whole",
    "answered_recorded": "other-model-whole",
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": false
   },
   {
    "library": "huggingface_hub",
    "version": "2.8.0",
    "stream": true,
-   "requested_recorded": "http://127.0.0.1:58726/v1",
+   "requested_recorded": "http://127.0.0.1:61742/v1",
    "answered": "other-model-stream",
    "answered_recorded": "other-model-stream",
    "library_returns": "other-model-stream",
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": false
   },
   {
    "library": "pydantic-ai-slim",
@@ -179,7 +193,8 @@
    "library_returns": null,
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "pydantic-ai-slim",
@@ -191,7 +206,8 @@
    "library_returns": null,
    "span_status": "ok",
    "result": "real model",
-   "caught_by_guard": true
+   "caught_by_guard": true,
+   "marked_unverified": false
   },
   {
    "library": "mistralai",
@@ -203,7 +219,8 @@
    "library_returns": "other-model-whole",
    "span_status": "ok",
    "result": "answering model missing",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": true
   },
   {
    "library": "mistralai",
@@ -215,7 +232,8 @@
    "library_returns": "other-model-stream",
    "span_status": null,
    "result": "no span",
-   "caught_by_guard": false
+   "caught_by_guard": false,
+   "marked_unverified": false
   }
  ]
 }
